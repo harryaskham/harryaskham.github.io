@@ -21,7 +21,7 @@
 title: Harry Askham
 email: harry@skh.am
 description: >- # this means to ignore newlines until "baseurl:"
-  Harry Askham, Senior Staff Software Engineer
+  Member of Technical Staff at Microsoft AI, previously Senior Staff Software Engineer at Google DeepMind.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://a.skh.am" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: harryaskham
@@ -38,6 +38,15 @@ twitter:
 theme: minima
 plugins:
   - jekyll-feed
+
+# Keep blog posts in _posts/ in the repository, but disable them from rendering.
+# Set `published: true` (or remove this block) to restore posts on the site.
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      published: false
 
 # Exclude from processing.
 # The following items will not be processed, by default.

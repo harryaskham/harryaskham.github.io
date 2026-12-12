@@ -1,32 +1,24 @@
 <header class="site-header" role="banner">
+  <div class="wrapper header-bar">
+    <a class="brand" rel="author" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} — a.skh.am">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none">
+          <rect x="0.75" y="0.75" width="18.5" height="18.5" rx="4.25" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M12 12.6V8.9c0-1.6-.95-2.45-2.6-2.45-1.08 0-1.98.38-2.58.92l.52.98c.48-.42 1.1-.73 1.85-.73.98 0 1.48.48 1.48 1.32v.48l-1.66.16c-1.68.16-2.62.88-2.62 2.18 0 1.28.94 2.1 2.3 2.1.92 0 1.64-.35 2.11-.92l.16.76h1.28c-.13-.38-.24-.8-.24-1.1Zm-1.35-.88c-.32.7-.95 1.14-1.74 1.14-.72 0-1.2-.41-1.2-1.07 0-.7.5-1.1 1.52-1.2l1.42-.13v1.26Z" fill="currentColor"/>
+          <circle cx="14.75" cy="12.9" r="1.15" class="brand-mark-dot"/>
+        </svg>
+      </span>
+      <span class="brand-host">a<span class="brand-dot">.</span>skh<span class="brand-dot">.</span>am</span>
+    </a>
 
-  <div class="wrapper">
-    {%- assign default_paths = site.pages | map: "path" -%}
-    {%- assign page_paths = site.header_pages | default: default_paths -%}
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
-
-    <!--
-    {%- if page_paths -%}
-      <nav class="site-nav">
-        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-        <label for="nav-trigger">
-          <span class="menu-icon">
-            <svg viewBox="0 0 18 15" width="18px" height="15px">
-              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
-            </svg>
-          </span>
-        </label>
-
-        <div class="trigger">
-          {%- for path in page_paths -%}
-            {%- assign my_page = site.pages | where: "path", path | first -%}
-            {%- if my_page.title -%}
-            <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      </nav>
-    {%- endif -%}
-    -->
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/>
+        <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M12.42 3.58l-1.06 1.06M4.64 11.36l-1.06 1.06" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M13.2 9.95A5.5 5.5 0 0 1 6.05 2.8a5.5 5.5 0 1 0 7.15 7.15Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </div>
 </header>

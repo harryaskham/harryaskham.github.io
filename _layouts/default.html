@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+
+  {%- include head.html -%}
+
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    {%- assign is_minimal = false -%}
+    {%- if page.centered -%}
+      {%- assign is_minimal = true -%}
+    {%- elsif page.layout == 'home' and site.posts.size == 0 -%}
+      {%- assign is_minimal = true -%}
+    {%- endif -%}
+    <div class="sheet{% if is_minimal %} sheet--minimal{% endif %}">
+      {%- include header.html -%}
+
+      <main id="content" class="page-content" aria-label="Content">
+        <div class="wrapper">
+          {{ content }}
+        </div>
+      </main>
+
+      {%- include footer.html -%}
+    </div>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById('theme-toggle');
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function syncToggle() {
+          if (!toggle) return;
+          var dark = root.dataset.theme === 'dark';
+          toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          var next = dark ? 'Switch to light theme' : 'Switch to dark theme';
+          toggle.setAttribute('aria-label', next);
+          toggle.setAttribute('title', next);
+        }
+
+        if (toggle) {
+          syncToggle();
+          toggle.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            syncToggle();
+          });
+        }
+
+        mq.addEventListener('change', function (e) {
+          try { if (localStorage.getItem('theme')) return; } catch (err) {}
+          root.dataset.theme = e.matches ? 'dark' : 'light';
+          syncToggle();
+        });
+
+        var copyBtn = document.getElementById('copy-email');
+        var copyStatus = document.getElementById('copy-email-status');
+        if (copyBtn && navigator.clipboard) {
+          var timer;
+          copyBtn.addEventListener('click', function () {
+            var email = copyBtn.dataset.email;
+            if (!email) return;
+            navigator.clipboard.writeText(email).then(function () {
+              copyBtn.classList.add('is-copied');
+              copyBtn.setAttribute('title', 'Copied');
+              if (copyStatus) copyStatus.textContent = 'Email copied to clipboard';
+              clearTimeout(timer);
+              timer = setTimeout(function () {
+                copyBtn.classList.remove('is-copied');
+                copyBtn.setAttribute('title', 'Copy email');
+                if (copyStatus) copyStatus.textContent = '';
+              }, 1600);
+            }).catch(function () {});
+          });
+        } else if (copyBtn) {
+          copyBtn.hidden = true;
+        }
+      })();
+    </script>
+  </body>
+
+</html>

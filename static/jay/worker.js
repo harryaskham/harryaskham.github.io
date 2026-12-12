@@ -691,5 +691,5 @@ onmessage = async ({ data: d }) => {
     if (/abort|out of memory|RuntimeError|unreachable|memory access/i.test(msg)) post({ type: "fatal", error: msg });
   }
 };
-const BUILD = "jay-build:7e8cfe1543";
+const BUILD = "jay-build:3fba0312c7";
 post({ type: "hello", build: BUILD });

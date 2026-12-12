@@ -1,36 +1,28 @@
 <footer class="site-footer h-card">
-  <data class="u-url" href="{{ "/" | relative_url }}"></data>
+  <data class="u-url" href="{{ '/' | relative_url }}"></data>
+  <span class="p-name sr-only">{{ site.author | default: site.title | escape }}</span>
 
   <div class="wrapper">
-
-    <!--<h2 class="footer-heading">{{ site.title | escape }}</h2>-->
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col footer-col-1">
-        <ul class="contact-list">
-          <li class="p-name">
-            {%- if site.author -%}
-              {{ site.author | escape }}
-            {%- else -%}
-              {{ site.title | escape }}
-            {%- endif -%}
-            </li>
-            {%- if site.email -%}
-            <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-            {%- endif -%}
-        </ul>
+    <div class="footer-bar">
+      {%- if site.email -%}
+      <div class="contact-email">
+        <a class="u-email email-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <button id="copy-email" class="copy-btn" type="button" data-email="{{ site.email }}" aria-label="Copy email address" title="Copy email">
+          <svg class="icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="5.5" y="5.5" width="7.5" height="8" rx="1.25" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5A1.25 1.25 0 0 0 3 3.75v6.5A1.25 1.25 0 0 0 4.25 11.5H5.5" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+          <svg class="icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.25 8.5 6.5 11.75 12.75 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span id="copy-email-status" class="sr-only" role="status" aria-live="polite"></span>
       </div>
+      {%- endif -%}
 
-      <div class="footer-col footer-col-2">
+      <nav class="social-nav" aria-label="Profiles">
         {%- include social.html -%}
-      </div>
-<!--
-      <div class="footer-col footer-col-3">
-        <p>{{- site.description | escape -}}</p>
-      </div>
--->
+      </nav>
     </div>
-
   </div>
-
 </footer>

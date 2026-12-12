@@ -1,0 +1,8 @@
+# Keep only the main page and CV crawlable; /... subsites and /all are unindexed by design.
+User-agent: *
+Allow: /$
+Allow: /cv.pdf$
+Allow: /assets/
+Allow: /favicon.svg$
+Allow: /googleda165d6853d24112.html$
+Disallow: /

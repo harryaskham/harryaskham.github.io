@@ -1,0 +1,80 @@
+// Semantic visual tokens — cool slate heritage on fine alabaster paper (light)
+// and deep Nordic midnight slate (dark).
+
+:root {
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Source Sans 3 Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 720px;
+  --gutter: clamp(22px, 5vw, 40px);
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg: #f6f5f1;
+  --bg-glow: rgba(53, 92, 138, 0.038);
+  --surface: #fbfaf7;
+  --surface-hover: #ffffff;
+  --ink: #1b222c;
+  --ink-secondary: #465060;
+  --ink-muted: #646f80;
+  --accent: #355c8a;
+  --accent-hover: #244368;
+  --accent-soft: rgba(53, 92, 138, 0.085);
+  --accent-border: rgba(53, 92, 138, 0.42);
+  --link-underline: rgba(53, 92, 138, 0.34);
+  --border: rgba(27, 34, 44, 0.11);
+  --border-strong: rgba(27, 34, 44, 0.2);
+  --shadow-sm: 0 1px 2px rgba(27, 34, 44, 0.04), 0 4px 12px rgba(27, 34, 44, 0.03);
+  --shadow-hover: 0 2px 6px rgba(27, 34, 44, 0.06), 0 8px 20px rgba(53, 92, 138, 0.08);
+  --selection-bg: rgba(53, 92, 138, 0.16);
+  --code-bg: #eeede7;
+  --code-border: rgba(27, 34, 44, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1318;
+  --bg-glow: rgba(142, 180, 220, 0.048);
+  --surface: #151b23;
+  --surface-hover: #1a222d;
+  --ink: #eceae4;
+  --ink-secondary: #aeb7c4;
+  --ink-muted: #828d9e;
+  --accent: #8eb4dc;
+  --accent-hover: #b2cff0;
+  --accent-soft: rgba(142, 180, 220, 0.11);
+  --accent-border: rgba(142, 180, 220, 0.44);
+  --link-underline: rgba(142, 180, 220, 0.36);
+  --border: rgba(236, 234, 228, 0.1);
+  --border-strong: rgba(236, 234, 228, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.34), 0 10px 24px rgba(0, 0, 0, 0.26);
+  --selection-bg: rgba(142, 180, 220, 0.24);
+  --code-bg: #161d26;
+  --code-border: rgba(236, 234, 228, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318;
+    --bg-glow: rgba(142, 180, 220, 0.048);
+    --surface: #151b23;
+    --surface-hover: #1a222d;
+    --ink: #eceae4;
+    --ink-secondary: #aeb7c4;
+    --ink-muted: #828d9e;
+    --accent: #8eb4dc;
+    --accent-hover: #b2cff0;
+    --accent-soft: rgba(142, 180, 220, 0.11);
+    --accent-border: rgba(142, 180, 220, 0.44);
+    --link-underline: rgba(142, 180, 220, 0.36);
+    --border: rgba(236, 234, 228, 0.1);
+    --border-strong: rgba(236, 234, 228, 0.2);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+    --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.34), 0 10px 24px rgba(0, 0, 0, 0.26);
+    --selection-bg: rgba(142, 180, 220, 0.24);
+    --code-bg: #161d26;
+    --code-border: rgba(236, 234, 228, 0.1);
+  }
+}

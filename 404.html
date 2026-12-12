@@ -1,24 +1,25 @@
 ---
 permalink: /404.html
 layout: default
+title: Page not found
+centered: true
 ---
 
-<div class="post-content">
-  <h1>404 — Page not found</h1>
-
-  <p>Sorry, the page you're looking for doesn't exist or has been moved.</p>
-
-  <p><a href="{{ '/' | relative_url }}">← Back to homepage</a></p>
-
-  {%- if site.posts.size > 0 -%}
-  <h2>Recent posts</h2>
-  <ul>
-    {%- for post in site.posts limit:5 -%}
-    <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      <span class="post-meta"> — {{ post.date | date: "%b %-d, %Y" }}</span>
-    </li>
-    {%- endfor -%}
-  </ul>
-  {%- endif -%}
-</div>
+<section class="intro not-found" aria-labelledby="nf-heading">
+  <div class="intro-rail" aria-hidden="true"></div>
+  <div class="intro-body">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 id="nf-heading" class="intro-name">Page not found</h1>
+    <div class="intro-statement">
+      <p>The page you requested does not exist at this address.</p>
+    </div>
+    <div class="intro-actions">
+      <a class="action-link" href="{{ '/' | relative_url }}">
+        <svg class="action-arrow action-arrow--back" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M11.25 8H4.75M7.75 4.75 4.5 8l3.25 3.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="action-label">Back to a.skh.am</span>
+      </a>
+    </div>
+  </div>
+</section>

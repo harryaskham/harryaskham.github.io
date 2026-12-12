@@ -272,6 +272,7 @@ def render(snapshot):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
@@ -339,6 +340,7 @@ def render_made(snapshot):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>How these sites were made · a.skh.am</title>
 <meta name="description" content="What the made-by-hand, made-with-agents and made-by-agents labels on a.skh.am project sites mean, how each project was classified, and which site carries which label.">

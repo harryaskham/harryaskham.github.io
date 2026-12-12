@@ -1,14 +1,34 @@
 <ul class="social-media-list">
-  {%- if site.dribbble_username -%}<li><a href="https://dribbble.com/{{ site.dribbble_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#dribbble' | relative_url }}"></use></svg> <span class="username">{{ site.dribbble_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.facebook_username -%}<li><a href="https://www.facebook.com/{{ site.facebook_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#facebook' | relative_url }}"></use></svg> <span class="username">{{ site.facebook_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.flickr_username -%}<li><a href="https://www.flickr.com/photos/{{ site.flickr_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#flickr' | relative_url }}"></use></svg> <span class="username">{{ site.flickr_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.github_username -%}<li><a href="https://github.com/{{ site.github_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg> <span class="username">{{ site.github_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.instagram_username -%}<li><a href="https://instagram.com/{{ site.instagram_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#instagram' | relative_url }}"></use></svg> <span class="username">{{ site.instagram_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.linkedin_username -%}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#linkedin' | relative_url }}"></use></svg> <span class="username">{{ site.linkedin_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.bluesky_username -%}<li><a href="https://bsky.app/profile/{{ site.bluesky_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#bluesky' | relative_url }}"></use></svg> <span class="username">{{ site.bluesky_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.pinterest_username -%}<li><a href="https://www.pinterest.com/{{ site.pinterest_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#pinterest' | relative_url }}"></use></svg> <span class="username">{{ site.pinterest_username| escape }}</span></a></li>{%- endif -%}
-  {%- for mst in site.mastodon -%}{%- if mst.username and mst.instance -%}<li><a href="https://{{ mst.instance| cgi_escape | escape}}/@{{mst.username}}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#mastodon' | relative_url }}"></use></svg> <span class="username">{{ mst.username|escape }}</span></a></li>{%- endif -%}{%- endfor -%}
-  {%- if site.twitter_username -%}<li><a href="https://www.twitter.com/{{ site.twitter_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#twitter' | relative_url }}"></use></svg> <span class="username">{{ site.twitter_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.youtube_username -%}<li><a href="https://youtube.com/{{ site.youtube_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#youtube' | relative_url }}"></use></svg> <span class="username">{{ site.youtube_username| escape }}</span></a></li>{%- endif -%}
-  {%- if site.rss -%}<li><a href="{{ 'feed.xml' | relative_url }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#rss' | relative_url }}"></use></svg> <span>{{ site.rss | escape }}</span></a></li>{%- endif -%}
+  {%- if site.github_username -%}
+  <li>
+    <a href="https://github.com/{{ site.github_username | cgi_escape | escape }}" rel="me noopener" target="_blank" title="GitHub (@{{ site.github_username | escape }})">
+      <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.25a6.75 6.75 0 0 0-2.13 13.16c.34.06.46-.15.46-.32v-1.15c-1.88.41-2.28-.9-2.28-.9-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.33.24.21.46.63.46 1.26v1.87c0 .18.12.39.47.32A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </li>
+  {%- endif -%}
+  {%- if site.linkedin_username -%}
+  <li>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape | escape }}" rel="me noopener" target="_blank" title="LinkedIn (@{{ site.linkedin_username | escape }})">
+      <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 1.5H2.4c-.5 0-.9.4-.9.9v11.2c0 .5.4.9.9.9h11.2c.5 0 .9-.4.9-.9V2.4c0-.5-.4-.9-.9-.9ZM5.35 12.6H3.4V6.4h1.95v6.2ZM4.37 5.55a1.13 1.13 0 1 1 0-2.26 1.13 1.13 0 0 1 0 2.26ZM12.6 12.6h-1.95V9.58c0-.72-.01-1.65-1-1.65-1.01 0-1.16.79-1.16 1.6v3.07H6.54V6.4h1.87v.85h.03c.26-.5.9-1.02 1.85-1.02 1.98 0 2.34 1.3 2.34 3v3.37Z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+  </li>
+  {%- endif -%}
+  {%- if site.bluesky_username -%}
+  <li>
+    <a href="https://bsky.app/profile/{{ site.bluesky_username | cgi_escape | escape }}" rel="me noopener" target="_blank" title="Bluesky (@{{ site.bluesky_username | escape }})">
+      <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.76 2.55C5.4 3.78 7.16 6.28 8 8.02c.84-1.74 2.6-4.24 4.24-5.47 1.18-.88 3.09-1.57 3.09.61 0 .44-.25 3.66-.4 4.19-.51 1.83-2.38 2.3-4.04 2.02 2.91.5 3.65 2.13 2.05 3.77-3.03 3.1-4.35-.78-4.69-1.78-.07-.18-.1-.27-.25-.27s-.18.09-.25.27c-.34 1-1.66 4.88-4.69 1.78-1.6-1.64-.86-3.27 2.05-3.77-1.66.28-3.53-.19-4.04-2.02-.15-.53-.4-3.75-.4-4.19 0-2.18 1.91-1.49 3.09-.61Z"/></svg>
+      <span>Bluesky</span>
+    </a>
+  </li>
+  {%- endif -%}
+  {%- if site.twitter_username -%}
+  <li>
+    <a href="https://www.twitter.com/{{ site.twitter_username | cgi_escape | escape }}" rel="me noopener" target="_blank" title="Twitter (@{{ site.twitter_username | escape }})">
+      <svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.7 4.22c-.49.22-1.02.36-1.57.43.57-.34 1-.88 1.2-1.52-.53.31-1.12.54-1.74.66a2.74 2.74 0 0 0-4.67 2.5A7.78 7.78 0 0 1 2.27 3.43a2.74 2.74 0 0 0 .85 3.66 2.72 2.72 0 0 1-1.24-.34v.03a2.74 2.74 0 0 0 2.2 2.69 2.75 2.75 0 0 1-1.24.05 2.74 2.74 0 0 0 2.56 1.9A5.5 5.5 0 0 1 1.3 12.58a7.76 7.76 0 0 0 4.2 1.23c5.04 0 7.8-4.18 7.8-7.8 0-.12 0-.24-.01-.35.54-.39 1-.87 1.41-1.44Z"/></svg>
+      <span>Twitter</span>
+    </a>
+  </li>
+  {%- endif -%}
 </ul>

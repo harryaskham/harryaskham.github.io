@@ -2,15 +2,35 @@
 layout: default
 ---
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
-
-  {{ content }}
+<div class="home{% if site.posts.size == 0 %} home--minimal{% endif %}">
+  <section class="intro" aria-labelledby="site-name">
+    <div class="intro-rail" aria-hidden="true"></div>
+    <div class="intro-body">
+      <h1 id="site-name" class="intro-name">{{ page.title | default: site.title | escape }}</h1>
+      <div class="intro-statement">
+        {{ content }}
+      </div>
+      {%- if page.cv -%}
+      <div class="intro-actions">
+        <a class="action-link" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener">
+          <svg class="action-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 1.75h5.25L12.5 5v9.25H4V1.75Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M9 1.75V5.25h3.5M6.25 8.5h3.5M6.25 11h2.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <span class="action-label">Curriculum Vitae</span>
+          <span class="action-tag">PDF</span>
+          <svg class="action-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.75 11.25 11.25 4.75M6.5 4.75h4.75v4.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      {%- endif -%}
+    </div>
+  </section>
 
   {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+  <section class="writing" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="writing-heading">{{ page.list_title | default: "Writing" }}</h2>
     <ul class="post-list">
       {%- for post in site.posts -%}
       <li>
@@ -18,21 +38,13 @@ layout: default
         {%- assign words = post.content | number_of_words -%}
         {%- assign minutes = words | divided_by: 200 -%}
         {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
-        <span class="post-meta">{{ post.date | date: date_format }} • {{ minutes }} min read</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
+        <a class="post-row" href="{{ post.url | relative_url }}">
+          <span class="post-title-link">{{ post.title | escape }}</span>
+          <span class="post-meta">{{ post.date | date: date_format }} · {{ minutes }} min</span>
+        </a>
       </li>
       {%- endfor -%}
     </ul>
-    <!--
-      <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
-    -->
+  </section>
   {%- endif -%}
-
 </div>
