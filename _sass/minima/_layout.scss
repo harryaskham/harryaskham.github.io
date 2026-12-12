@@ -220,6 +220,81 @@
   }
 }
 
+.role-list {
+  list-style: none;
+  margin-top: clamp(20px, 2.8vh, 28px);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: clamp(18px, 3vw, 28px);
+  row-gap: 10px;
+  align-items: baseline;
+}
+
+.role-item {
+  display: contents;
+}
+
+.role-period {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.role-item--current .role-period {
+  color: var(--ink-secondary);
+}
+
+.role-now {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.role-detail {
+  font-size: clamp(1.02rem, 1.45vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.role-item--current .role-title {
+  color: var(--ink);
+}
+
+.role-org-wrap {
+  white-space: nowrap;
+}
+
+.role-at {
+  color: var(--ink-muted);
+}
+
+.role-org {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+.role-item:not(.role-item--current) .role-org {
+  color: var(--ink-secondary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+  }
+}
+
 .intro-actions {
   margin-top: clamp(26px, 3.6vh, 34px);
   display: flex;
@@ -599,7 +674,8 @@
     animation: settle-up 520ms var(--ease-out) 40ms both;
   }
 
-  .intro-statement {
+  .intro-statement,
+  .role-list {
     animation: settle-up 520ms var(--ease-out) 110ms both;
   }
 
@@ -627,6 +703,18 @@
   .not-found .intro-rail::before {
     top: 0.2rem;
     height: 1rem;
+  }
+
+  .role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .role-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .footer-bar {

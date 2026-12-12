@@ -7,9 +7,26 @@ layout: default
     <div class="intro-rail" aria-hidden="true"></div>
     <div class="intro-body">
       <h1 id="site-name" class="intro-name">{{ page.title | default: site.title | escape }}</h1>
+
+      {%- if page.roles and page.roles.size > 0 -%}
+      <ol class="role-list" aria-label="Experience">
+        {%- for role in page.roles -%}
+        <li class="role-item{% if role.current %} role-item--current{% endif %}">
+          <span class="role-period">{{ role.start }}&ndash;{% if role.current %}<span class="role-now">{{ role.end }}</span>{% else %}{{ role.end }}{% endif %}</span>
+          <span class="role-detail">
+            <span class="role-title">{{ role.title | escape }}</span>
+            <span class="role-org-wrap"><span class="role-at">at</span> <a class="role-org" href="{{ role.url | escape }}">{{ role.org | escape }}</a></span>
+          </span>
+        </li>
+        {%- endfor -%}
+      </ol>
+      {{ content }}
+      {%- else -%}
       <div class="intro-statement">
         {{ content }}
       </div>
+      {%- endif -%}
+
       {%- if page.cv -%}
       <div class="intro-actions">
         <a class="action-link" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener">
