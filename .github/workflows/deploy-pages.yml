@@ -1,0 +1,160 @@
+# Shared zero-Pro-minute GitHub Pages publisher for PRIVATE harryaskham/* sites.
+#
+# One self-hosted job (default: the azure-sandbox X64 pool):
+#   verify workflow mode -> build -> validate -> upload-pages-artifact@v5 (1-day
+#   retention) -> wait for artifact visibility -> deploy-pages@v5 -> delete the
+#   artifact immediately.
+#
+# Why Actions mode instead of legacy gh-pages branch deploys for private repos:
+#   A legacy branch-built private repo runs GitHub's built-in
+#   `pages-build-deployment` on GitHub-hosted ubuntu runners for every gh-pages
+#   push (~3-5 billed Pro minutes each, and no setting moves it to self-hosted
+#   runners). Actions-mode Pages (`build_type: workflow`) runs both upload and
+#   deploy on our own runners (0 billed Pro minutes), and deleting the Pages
+#   artifact in `if: always()` keeps standing artifact storage at 0 bytes.
+#
+# Public repositories should keep `publish-pages.yml` (free hosted ubuntu-latest
+# + free branch builds; self-hosted runners never serve public repos).
+#
+# Caller (in <repo>/.github/workflows/pages.yml):
+#
+#   name: Pages
+#   on:
+#     push:
+#       branches: [main]
+#       paths: [site/**, scripts/site/**, scripts/check-site.py, .github/workflows/pages.yml]
+#     workflow_dispatch:
+#   permissions:
+#     contents: read
+#     pages: write
+#     id-token: write
+#     actions: write
+#   jobs:
+#     pages:
+#       uses: harryaskham/harryaskham.github.io/.github/workflows/deploy-pages.yml@main
+#       with:
+#         path: site
+#         build: python3 scripts/check-site.py
+#
+# Prerequisites on the caller repository (one-time admin setup):
+#   1. Pages source = GitHub Actions:
+#        gh api -X PUT repos/harryaskham/<repo>/pages -f build_type=workflow
+#   2. github-pages environment allows deploying from `main` (plus `v*` tags if
+#      tag-triggered).
+#   3. Repository has runners matching `runs-on` (sandbox runner token for the
+#      default azure-sandbox pool, or collective fleet runners for nix builds).
+name: Deploy Pages (shared, self-hosted)
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Directory to publish (must contain index.html after build)
+        type: string
+        default: site
+      build:
+        description: Shell command that builds/validates the site; empty for prebuilt static files
+        type: string
+        default: ''
+      runs-on:
+        description: >-
+          JSON runner labels. Defaults to the azure-sandbox X64 pool; builds
+          that require Nix or warm local caches can pass
+          '["self-hosted", "nix", "x86_64-linux"]'.
+        type: string
+        default: '["self-hosted", "linux", "X64", "azure-sandbox"]'
+      ref:
+        description: Ref to check out and build; empty = the triggering commit
+        type: string
+        default: ''
+      submodules:
+        description: actions/checkout submodules value (false, true or recursive)
+        type: string
+        default: 'false'
+      timeout-minutes:
+        description: Job timeout in minutes
+        type: number
+        default: 30
+
+jobs:
+  deploy:
+    name: Build and deploy Pages
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    concurrency:
+      group: pages-${{ github.repository }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check Pages uses GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mode=$(gh api "repos/$REPO/pages" --jq '.build_type' 2>/dev/null || echo "disabled")
+          if [ "$mode" != "workflow" ]; then
+            echo "::error::Pages build_type is '$mode', not 'workflow' (GitHub Actions). Legacy branch deploys run billed GitHub-hosted builds on private repos. Fix once:"
+            echo "gh api -X PUT repos/$REPO/pages -f build_type=workflow"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          submodules: ${{ inputs.submodules }}
+          persist-credentials: false
+
+      - name: Build
+        if: inputs.build != ''
+        env:
+          BUILD: ${{ inputs.build }}
+        run: bash -euo pipefail -c "$BUILD"
+
+      - name: Validate output
+        env:
+          SITE: ${{ inputs.path }}
+        run: |
+          set -euo pipefail
+          test -s "$SITE/index.html" || { echo "::error::$SITE/index.html missing after build"; exit 1; }
+          echo "Deploying $(find -L "$SITE" -type f | wc -l) files, $(du -shL "$SITE" | cut -f1) from $SITE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Pages artifact
+        id: artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ inputs.path }}
+          retention-days: 1
+
+      - name: Wait for GitHub artifact index propagation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 15); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name=="github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then
+              echo "github-pages artifact visible after ${i} check(s); settling 6s for deploy-pages replica"
+              sleep 6
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Delete Pages artifact
+        # Deployed sites no longer need the uploaded archive; keeping it counts against storage.
+        if: always() && steps.artifact.outputs.artifact_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"

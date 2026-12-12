@@ -1,4 +1,9 @@
-# Shared GitHub Pages publisher for every harryaskham/* project site.
+# Shared gh-pages branch publisher for PUBLIC harryaskham/* project sites.
+#
+# PRIVATE repositories must use `deploy-pages.yml` (Actions-mode Pages on our
+# self-hosted / azure-sandbox runners) instead of this workflow: on a private
+# repo, every gh-pages push starts GitHub's built-in `pages-build-deployment`
+# on GitHub-hosted runners (~3 billed Pro minutes each).
 #
 # Our job runs self-hosted: build → validate → push the site to the gh-pages
 # branch. GitHub's built-in Pages builder (legacy source gh-pages:/) then serves
@@ -178,11 +183,13 @@ jobs:
             echo "gh api -X PUT repos/$REPO/pages --input - <<< '{\"build_type\":\"legacy\",\"source\":{\"branch\":\"gh-pages\",\"path\":\"/\"}}'"
             exit 1
           fi
-          # Each Pages build is a billed GitHub-hosted run: request one only after a push.
+          # Do NOT call POST repos/$REPO/pages/builds after pushing gh-pages:
+          # the git push already triggers GitHub's branch Pages build, and an
+          # explicit POST fires a duplicate build that cancels the first (double
+          # billing on private repos).
           if [ "$PUSHED" = true ]; then
-            gh api -X POST "repos/$REPO/pages/builds" --jq '"Pages build " + .status' \
-              || echo "::warning::build request failed; the gh-pages push still triggers a build"
+            echo "Pushed gh-pages; GitHub's branch build starts automatically" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "gh-pages unchanged; no Pages build requested" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "gh-pages unchanged; nothing pushed" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           gh api "repos/$REPO/pages" --jq '"Serving " + .html_url' | tee -a "$GITHUB_STEP_SUMMARY"
