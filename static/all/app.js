@@ -4,6 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const body = document.body, q = $('#q'), view = $('#view'), atlas = $('#atlas');
+  const homeTitle = document.title;
   const narrow = matchMedia('(max-width: 720px)');
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -218,7 +219,7 @@
     } else {
       if (view.dataset.url && view.dataset.url !== 'about:blank') show('about:blank');
       body.classList.remove('loading');
-      document.title = 'Project atlas · a.skh.am/all';
+      document.title = homeTitle;
       for (const [selector, active] of [['#cinema', kind === 'films'], ['#home', !['films','search'].includes(kind)]]) {
         $(selector).setAttribute('aria-current', active ? 'page' : 'false');
       }
@@ -228,7 +229,7 @@
         lastFocus.focus({preventScroll:true});
       }
     }
-    previous = location.hash || '#atlas';
+    previous = location.hash || '#journeys';
   }
   // Mark only entries we pushed. A pasted deep link must not send Back offsite.
   let pushed = false;
@@ -260,7 +261,7 @@
   });
   $('#back').onclick = () => {
     if (history.state?.atlasEntry) history.back();
-    else navigate(!$('.tour').hidden ? '#journey/' + chapter : narrow.matches ? '#search' : '#atlas');
+    else navigate(!$('.tour').hidden ? '#journey/' + chapter : narrow.matches ? '#search' : '#journeys');
   };
   view.onload = () => {
     body.classList.remove('loading');

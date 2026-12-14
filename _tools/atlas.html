@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<title>Project atlas · a.skh.am/all</title>
+<title>Harry’s projects · a.skh.am/all</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,7 @@ $icons
 <div class="shell">
   <nav class="index" aria-label="Directory" id="index">
     <header class="head">
-      <a class="brand" href="#atlas"><img src="icon.svg" alt="" width="25" height="25">a.skh.am<b>/all</b></a>
+      <a class="brand" href="#journeys"><img src="icon.svg" alt="" width="25" height="25">a.skh.am<b>/all</b></a>
       <div class="find"><svg aria-hidden="true"><use href="#i-find"/></svg><input id="q" type="search" placeholder="Find a project…" aria-label="Search all sites, projects and Playground" autocomplete="off" spellcheck="false"><kbd>/</kbd><button id="clear" type="button" aria-label="Clear search"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <div class="categories" role="group" aria-label="Browse by collection">
         <button data-list="sites" aria-pressed="true">Sites</button><button data-list="projects" aria-pressed="false">Projects</button><button data-list="apps" aria-pressed="false">Playground</button>
@@ -46,8 +46,8 @@ $icons
   <main class="viewer">
     <header class="bar">
       <button class="icon rail" id="rail" type="button" aria-label="Toggle index" title="Toggle index ([)" aria-controls="index" aria-expanded="true"><svg aria-hidden="true"><use href="#i-rail"/></svg></button>
-      <nav class="guide" aria-label="Atlas">
-        <a href="#atlas" id="home"><svg aria-hidden="true"><use href="#i-map"/></svg>Journeys</a>
+      <nav class="guide" aria-label="Harry’s projects">
+        <a href="#journeys" id="home"><svg aria-hidden="true"><use href="#i-map"/></svg>Journeys</a>
         <a href="#films" id="cinema"><svg aria-hidden="true"><use href="#i-film"/></svg>Films</a>
       </nav>
       <a class="author" href="https://a.skh.am/">Harry Askham <svg aria-hidden="true"><use href="#i-out"/></svg></a>
@@ -65,13 +65,13 @@ $icons
     <div class="stage">
       <div id="atlas" class="atlas">
         <div class="page">
-          <div class="mast"><h1>Project atlas</h1><nav aria-label="Journeys" class="chapters">$chapters</nav></div>
+          <div class="mast"><h1>Harry’s projects</h1><nav aria-label="Journeys" class="chapters">$chapters</nav></div>
           $journeys
           <section id="films" aria-labelledby="films-heading">
             <div class="section-head"><h2 id="films-heading">Films</h2><span>$film_count</span><i></i></div>
             <div class="screenings">$films</div>
           </section>
-          <footer class="colophon"><a href="#atlas">Back to journeys ↑</a><span>DM Serif Display · Karla · Cousine</span></footer>
+          <footer class="colophon"><a href="#journeys">Back to journeys ↑</a><span>DM Serif Display · Karla · Cousine</span></footer>
         </div>
       </div>
       <iframe name="view" id="view" title="Selected site" allow="microphone; camera; clipboard-write; fullscreen; autoplay; web-share" hidden></iframe>

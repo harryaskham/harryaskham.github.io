@@ -116,7 +116,7 @@ JAY_URL=http://127.0.0.1:4000/jay/ node _tests/jay-crossbrowser.mjs # Firefox + 
 ## /all — index of everything under a.skh.am
 
 Keep `/all/` out of search engines (robots.txt and an explicit `noindex, nofollow`).
-The project atlas has a searchable directory and a same-origin viewer. Original
+The projects page has a searchable directory and a same-origin viewer. Original
 `#/<name>` links still work, as do nested links like `#/tools/chirp`. The actual
 links point at each site, including without JavaScript. Private repositories' public
 sites are included without a GitHub source button. The root inventory is derived:
