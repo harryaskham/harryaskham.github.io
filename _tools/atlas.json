@@ -1,0 +1,78 @@
+{
+  "destinations": {
+    "paratenic/culture": ["culture.html", "Culture", "Agent conversations on desktop, phone, watch and web · AHP"],
+    "agent-utils/ag": ["fleet.html", "ag", "Inspect the fleet of coding agents and their work"],
+    "agent-utils/screens": ["screens.html", "Screens", "Share terminal images, desktops and phone screens with agents"],
+    "agent-utils/sessions": ["sessions.html", "Sessions", "Move a conversation or update an agent"],
+    "agent-utils/reference": ["reference.html", "Pi extensions", "Install and configure the agent toolkit"],
+    "playground/overview": ["overview/", "Playground overview", "A guide to the interactive experiments"],
+    "agent-utils/speech": ["speech.html", "Speech in Pi", "Dictation, voice calls and reading answers aloud"],
+    "kittui/kittwm": ["kittwm.html", "kittwm", "A window manager in a terminal"],
+    "kittui/web": ["web.html#demos", "kittui demos", "Run terminal graphics in a browser"],
+    "cacophony/picophony": ["picophony.html", "Picophony", "Moving from Picophony to pi-daemon sessions"],
+    "cacophony/beads": ["beads.html", "Beads", "How agents track tasks and dependencies"],
+    "tools/chirp-app": ["chirp/", "Chirp studio", "Play the synth and sequencer in a browser · music"],
+    "tools/drums-app": ["drums/", "Drums player", "Play along with a rhythm partner · music"],
+    "stack/handoff": ["v2/", "The Handoff", "A second film about the personal computing stack"],
+    "collective/cli": ["cli.html", "cltv", "Command reference for managing a Nix fleet"],
+    "pi-daemon/a2a": ["a2a/", "Agent to agent", "Exchange messages between Pi sessions · A2A"]
+  },
+  "keywords": {
+    "android-utils/harbour": "launcher mobile android desktop orb phone home screen",
+    "android-utils/flotilla": "floating windows android mobile",
+    "apple-utils/nix-darwin": "macho-run build macOS Linux",
+    "paratenic/culture": "chat mobile iOS android agents",
+    "tools/chirp": "music audio synthesizer composition score songs midi",
+    "tools/cursive": "shared canvas handwriting sketch drawing",
+    "tools/outbox": "approval review messages drafts mail",
+    "tools/drums": "music percussion",
+    "omni-cli": "omni keyboard input",
+    "playground": "music games art demos interactive experiments",
+    "stack": "films video",
+    "suplex": "workspace multiplexer film video"
+  },
+  "journeys": [
+    {"id":"agents", "plate":"signals", "name":"Agents", "title":"Follow an agent", "intro":"Give an agent a job, close the laptop and pick up the same conversation on your phone.",
+      "stops":[
+        ["cacophony", "Cacophony", "Assign the work"],
+        ["pi-daemon", "pi-daemon", "Keep the session alive"],
+        ["paratenic/culture", "Culture", "Reply from a phone"],
+        ["suplex", "Suplex", "Compare sessions"],
+        ["yoneda", "Yoneda", "Trace what happened"]
+      ]},
+    {"id":"workspace", "plate":"port", "name":"Workspaces", "title":"Build a workspace", "intro":"Start with an Android home screen. Add a terminal, float a browser and type from another device.",
+      "stops":[
+        ["android-utils/harbour", "Harbour", "Arrange a home screen"],
+        ["android-utils/nod-term", "NOD Term", "Open a local shell"],
+        ["android-utils/flotsam", "Flotsam", "Browse in a pane"],
+        ["android-utils/flotilla", "Flotilla", "Float a window"],
+        ["omni-cli", "Omni", "Send keystrokes"]
+      ]},
+    {"id":"music", "plate":"sound", "name":"Music", "title":"Play with sound", "intro":"Write a score, hear it in a browser and turn a pattern of notes into a moving field of sand.",
+      "stops":[
+        ["tools/chirp", "Chirp", "Write a score"],
+        ["tools/chirp-app", "Chirp studio", "Hear the synth"],
+        ["tools/drums-app", "Drums", "Play a rhythm"],
+        ["playground/harp", "Harp", "Pluck a string"],
+        ["playground/chladni", "Chladni", "See resonance"]
+      ]},
+    {"id":"systems", "plate":"systems", "name":"Systems", "title":"Under the hood", "intro":"From a Nix expression to a whole fleet, see how the same tools reach Linux, Macs and phones.",
+      "stops":[
+        ["nix-reflect", "nix-reflect", "Parse an expression"],
+        ["collective-public", "collective-public", "Reuse a module"],
+        ["collective", "Collective", "Define the machines"],
+        ["apple-utils/nix-darwin", "nix-darwin", "Build macOS on Linux"],
+        ["collective/cli", "cltv", "Operate the fleet"]
+      ]}
+  ],
+  "films": [
+    ["handoff", "The Handoff", "Stack", "12:24", "stack/handoff", "stack/v2/handoff.mp4"],
+    ["harbour-tour", "A phone as a workspace", "Harbour", "2:13", "android-utils/harbour", "android-utils/about/harbour/media/harbour-tour.mp4"],
+    ["overclock-hard", "Overclock", "Orbit Drums", "1:43", "android-utils/orbit-drums", "android-utils/about/orbit-drums/media/overclock-hard.mp4"],
+    ["suplex", "One workspace, four clients", "Suplex", "1:12", "suplex", "suplex/media/suplex.mp4"],
+    ["silt-hero", "The desktop, zoomed out", "Panopticon", "0:30", "panopticon", "panopticon/assets/silt-hero.mp4"],
+    ["demo", "Answer an API call yourself", "meat", "0:41", "tools/meat", "tools/about/meat/media/demo.mp4"],
+    ["harbour-stack", "Inside the stack", "Harbour", "2:38", "android-utils/harbour", "android-utils/about/harbour/media/harbour-stack.mp4"],
+    ["stack-2026", "From philosophy to fleet", "Stack", "10:56", "stack", "stack/media/stack-2026.mp4"]
+  ]
+}

@@ -115,9 +115,11 @@ JAY_URL=http://127.0.0.1:4000/jay/ node _tests/jay-crossbrowser.mjs # Firefox + 
 
 ## /all — index of everything under a.skh.am
 
-`/all/` is an unlinked index of every site served at `a.skh.am/<name>/`: a filterable
-sidebar, with each site opening in a same-origin frame (`#/<name>` deep links) or in
-a new tab. Nothing links to it and it is not a registry: it is derived.
+Keep `/all/` out of search engines (robots.txt and an explicit `noindex, nofollow`).
+The project atlas has a searchable directory and a same-origin viewer. Original
+`#/<name>` links still work, as do nested links like `#/tools/chirp`. The actual
+links point at each site, including without JavaScript. Private repositories' public
+sites are included without a GitHub source button. The root inventory is derived:
 
 - **Pages**: every `static/<slug>/index.html` except `all` itself; title, description
   and favicon come from that file.
@@ -125,6 +127,18 @@ a new tab. Nothing links to it and it is not a registry: it is derived.
   `https://a.skh.am/<repo>/`. That rule excludes this user site (served at `/`) and
   any project with its own domain, so no blocklist is needed. Titles, descriptions,
   favicons and liveness come from each live page.
+- **Products**: refresh reads Android, Apple and Tools sidebar routes and the public
+  Playground launcher JSON. The browser creates Playground rows in batches of 50.
+  Add other individual guides or aliases in `_tools/atlas.json`; keys are viewer
+  routes, not arbitrary URLs. Edit that file for the journey stops and films too.
+  Film posters are local 520×292 WebP stills; keep the video URLs on links only
+  until Play. The four chapter prints come from `_tests/atlas-prints.py` (Pillow
+  and NumPy; not a build dependency). Shared markup is in `_tools/atlas.html`.
+
+For browser checks, serve `static/` locally and run
+`node _tests/all-browser.mjs http://127.0.0.1:4000/all/` with Playwright installed
+(or set `PW` to playwright-core and `CHROME` to Chromium). The checks substitute
+child documents and intercept media; separately verify real playback on the live page.
 
 ```sh
 python3 _tools/site-index.py            # render static/all/index.html (offline)
