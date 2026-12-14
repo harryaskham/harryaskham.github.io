@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-11-12",
+  "refreshed": "2026-12-14",
   "repos": [
     {
       "name": "advent",
@@ -7,8 +7,7 @@
       "description": "Haskell solutions to every Advent of Code puzzle from 2015 to 2025, one file per day, in a viewer that shows each solution next to a short critique of how it works and where it is weak, from plain Haskell in 2015 to the quaalude custom prelude in 2025.",
       "icon": "https://a.skh.am/advent/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/advent",
-      "made": "hand"
+      "source": "https://github.com/harryaskham/advent"
     },
     {
       "name": "agent-utils",
@@ -16,8 +15,7 @@
       "description": "Agent Utils is a Pi package and a set of standalone tools that give coding agents a voice, eyes, hands and a fleet: speech in and out, images and screens, choices, session control, work apps and fleet-wide dashboards.",
       "icon": "https://a.skh.am/agent-utils/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/agent-utils",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/agent-utils"
     },
     {
       "name": "aish",
@@ -25,8 +23,7 @@
       "description": "aish is an audio-first conversational terminal: a real persistent shell and a persistent agent in one transcript, fully usable with the screen off.",
       "icon": "https://a.skh.am/aish/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/aish",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/aish"
     },
     {
       "name": "android-utils",
@@ -34,8 +31,7 @@
       "description": "android-utils: Android apps built with Nix and shipped through Google Play internal testing: X11 and Wayland desktops, a floating window manager, a browser, a terminal, a keyboard, PulseAudio servers for phone and watch, an on-device inference server, and the libraries they share.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/android-utils",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/android-utils"
     },
     {
       "name": "annum",
@@ -43,17 +39,15 @@
       "description": "Annum brings your Microsoft 365 calendar, mail and Teams conversations into a native workspace for Mac and Android.",
       "icon": "https://a.skh.am/annum/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/annum",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/annum"
     },
     {
       "name": "apple-utils",
-      "title": "apple-utils",
-      "description": "apple-utils: a keyboard for iPhone, Apple Watch and Mac, a tiling WebKit browser, and Mac utilities for crash warning signs, a touch display, Linux VM displays, SSH tunnels and audio casting, each built with Nix.",
-      "icon": "",
+      "title": "apple-utils · Mac utilities and nix-darwin builds on Linux",
+      "description": "A keyboard, a tiling browser and six Mac utilities, plus how we built a complete nix-darwin generation on Linux CI and activated it on a Mac.",
+      "icon": "https://a.skh.am/apple-utils/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/apple-utils",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/apple-utils"
     },
     {
       "name": "cacophony",
@@ -61,8 +55,7 @@
       "description": "Cacophony runs a coordinated swarm of coding agents for every repository: one task board, one message bus and one lifecycle controller across all of your machines.",
       "icon": "https://a.skh.am/cacophony/images/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/cacophony",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/cacophony"
     },
     {
       "name": "cages",
@@ -70,8 +63,7 @@
       "description": "cages runs each graphical program in a headless Wayland compositor of its own and a daemon keeps them: start one, list them, take its picture, type and click into it, resize it, and leave it running with nobody looking. No display, GPU or seat is needed.",
       "icon": "https://a.skh.am/cages/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/cages",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/cages"
     },
     {
       "name": "caravan",
@@ -79,8 +71,7 @@
       "description": "Caravan is a deterministic, agent-friendly merge queue built directly on GitHub pull-request topology—no queue database required.",
       "icon": "https://a.skh.am/caravan/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/caravan",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/caravan"
     },
     {
       "name": "collective",
@@ -88,8 +79,7 @@
       "description": "Collective is one typed Nix flake that configures a fleet of NixOS desktops and servers, WSL devboxes, a Mac and its Linux VM, and Android phones: one registry, one module tree, prebuilt closures and a CLI to run it.",
       "icon": "https://a.skh.am/collective/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/collective",
-      "made": "with-agents"
+      "source": "https://github.com/harryaskham/collective"
     },
     {
       "name": "collective-public",
@@ -98,8 +88,7 @@
       "icon": "https://a.skh.am/collective-public/assets/icon.svg",
       "live": true,
       "source": "https://github.com/harryaskham/collective-public",
-      "group": "libraries",
-      "made": "hand"
+      "group": "libraries"
     },
     {
       "name": "cost",
@@ -107,8 +96,7 @@
       "description": "AI credit usage, rolling spend rate and reset-aware history. Cost for macOS, Android and the terminal.",
       "icon": "https://a.skh.am/cost/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/cost",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/cost"
     },
     {
       "name": "crossbow",
@@ -116,8 +104,7 @@
       "description": "Crossbow is a small, dynamically typed programming language written in Haskell for solving puzzles interactively: values flow through pipelines of curried functions, lists of functions apply element-wise, and its standard library is written in Crossbow. How it reads and runs, with output from the real interpreter.",
       "icon": "https://a.skh.am/crossbow/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/crossbow",
-      "made": "hand"
+      "source": "https://github.com/harryaskham/crossbow"
     },
     {
       "name": "ctx",
@@ -125,8 +112,7 @@
       "description": "ctx is one small daemon that keeps a versioned JSON tree for every agent, session and script: read it, write it with compare-and-set, watch it change, put it in prompts and wake agents when it moves.",
       "icon": "https://a.skh.am/ctx/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/ctx",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/ctx"
     },
     {
       "name": "emanation",
@@ -134,8 +120,7 @@
       "description": "Emanation was a Haskell system, written by hand in 2024, that ran a network of news websites written by language models: from a few lines of configuration it registered domains, invented sites and writers, wrote articles from news sources and kept every site reconciled with its configuration. How it worked, what it published, and the ideas in its code.",
       "icon": "https://a.skh.am/emanation/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/emanation",
-      "made": "hand"
+      "source": "https://github.com/harryaskham/emanation"
     },
     {
       "name": "gfx-replacer",
@@ -143,8 +128,7 @@
       "description": "gfx-replacer runs a program in a pseudo-terminal and replaces the images it prints (Sixel, kitty and iTerm2 graphics) or chosen lines of text with other images, according to rules in a TOML file. A real run on generated images, the rule kinds, and what does not work yet.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/gfx-replacer",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/gfx-replacer"
     },
     {
       "name": "io-mcp",
@@ -152,8 +136,7 @@
       "description": "A centralised MCP server that connects AI coding agents to humans through TTS, choices, messaging, and terminal graphics. Run a whole project from your phone with a scroll wheel and earphones — or from any terminal.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/io-mcp",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/io-mcp"
     },
     {
       "name": "kittui",
@@ -161,8 +144,7 @@
       "description": "kittui renders graphics into the terminal through the kitty graphics protocol, from Rust, C, TypeScript, Python or the shell, and kittwm composes terminals, browsers and native windows into one window manager.",
       "icon": "https://a.skh.am/kittui/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/kittui",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/kittui"
     },
     {
       "name": "mcp-cli",
@@ -171,8 +153,7 @@
       "icon": "https://a.skh.am/mcp-cli/assets/icon.svg",
       "live": true,
       "source": "https://github.com/harryaskham/mcp-cli",
-      "group": "libraries",
-      "made": "agents"
+      "group": "libraries"
     },
     {
       "name": "midi2hid",
@@ -180,8 +161,7 @@
       "description": "midi2hid maps MIDI input (notes, chords, sequences and control changes) to keyboard, mouse and gamepad input, so a MIDI controller can play games. Four small Rust processes, profiles in TOML, a terminal and a desktop editor, and what each platform supports today.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/midi2hid",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/midi2hid"
     },
     {
       "name": "nix-reflect",
@@ -190,8 +170,7 @@
       "icon": "https://a.skh.am/nix-reflect/assets/icon.svg",
       "live": true,
       "source": "https://github.com/harryaskham/nix-reflect",
-      "group": "libraries",
-      "made": "hand"
+      "group": "libraries"
     },
     {
       "name": "nlir",
@@ -199,8 +178,7 @@
       "description": "A small language for programs over data and meaning: exact structure and model-realised semantics in one evaluator — forwards and backwards.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/nlir",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/nlir"
     },
     {
       "name": "omni-cli",
@@ -208,8 +186,7 @@
       "description": "omni casts keystrokes, text, key combos and scrolls from one CLI to the omni keyboard on Android, iOS and watches, to desktops through a replay daemon, and to agents over MCP, using one NDJSON wire.",
       "icon": "https://a.skh.am/omni-cli/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/omni-cli",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/omni-cli"
     },
     {
       "name": "owt",
@@ -217,8 +194,7 @@
       "description": "owt is a small Flask server that runs the Python code each request carries and returns the result, so any language that can make an HTTP request can call a Python library without a new endpoint being written. How it works, its pipe syntax, and its sharp edges, shown with requests to a local server.",
       "icon": "https://a.skh.am/owt/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/owt",
-      "made": "hand"
+      "source": "https://github.com/harryaskham/owt"
     },
     {
       "name": "panopticon",
@@ -226,8 +202,7 @@
       "description": "Panopticon is a macOS overlay that zooms the live desktop out into a CRT-styled pi agent harness. The agent sees the screen, rewinds it, and drives it — while you watch every action.",
       "icon": "https://a.skh.am/panopticon/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/panopticon",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/panopticon"
     },
     {
       "name": "paratenic",
@@ -235,8 +210,7 @@
       "description": "Paratenic is an Agent Host Protocol server for live agent sessions: it adopts Pi sessions already running, starts Pi agents for sessions clients create, and serves them to every AHP client.",
       "icon": "https://a.skh.am/paratenic/assets/mark.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/paratenic",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/paratenic"
     },
     {
       "name": "pi-daemon",
@@ -244,8 +218,15 @@
       "description": "pi-daemon keeps Pi agents in durable sessions that no process owns: one SQLite store per session, a worker per profile, and AHP, ACP and Chord for Culture, pi-client, editors and applications on any machine.",
       "icon": "https://a.skh.am/pi-daemon/assets/mark.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/pi-daemon",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/pi-daemon"
+    },
+    {
+      "name": "playground",
+      "title": "Playground · interactive experiments",
+      "description": "Self-contained browser experiments: canvas animations, games, Three.js scenes and Rust WebAssembly toys, indexed in one static workbench.",
+      "icon": "https://a.skh.am/playground/assets/favicon.svg",
+      "live": true,
+      "source": "https://github.com/harryaskham/playground"
     },
     {
       "name": "pulseaudio-lambda",
@@ -253,8 +234,7 @@
       "description": "pulseaudio-lambda records audio from PulseAudio, pipes it through any command's stdin and stdout, and plays the result, so a filter can be a shell script, a sox effect or a Python model. Its main use is a streaming stem separator that removes the drums from whatever is playing. How the bridge works and how much latency it adds, measured.",
       "icon": "https://a.skh.am/pulseaudio-lambda/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/pulseaudio-lambda",
-      "made": "with-agents"
+      "source": "https://github.com/harryaskham/pulseaudio-lambda"
     },
     {
       "name": "quaalude",
@@ -263,8 +243,7 @@
       "icon": "https://a.skh.am/quaalude/assets/icon.svg",
       "live": true,
       "source": "https://github.com/harryaskham/quaalude",
-      "group": "libraries",
-      "made": "hand"
+      "group": "libraries"
     },
     {
       "name": "ring-mods",
@@ -272,8 +251,7 @@
       "description": "Turn Colmi smart-ring motion into gestures, keys and MIDI. Android and desktop tools, plus evidence-led firmware research with current findings separated from historical experiments.",
       "icon": "https://a.skh.am/ring-mods/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/ring-mods",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/ring-mods"
     },
     {
       "name": "slick",
@@ -281,17 +259,15 @@
       "description": "A Slack client for activity, conversations, threads and files: read, reply and react. Slick for macOS and Android.",
       "icon": "https://a.skh.am/slick/assets/icon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/slick",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/slick"
     },
     {
       "name": "stack",
-      "title": "stack — how I use computers (work in progress)",
-      "description": "Harry Askham's personal computing stack: one Nix flake, dozens of Android apps, and a swarm of agents. Work in progress.",
+      "title": "Stack · the 2026 personal computing architecture",
+      "description": "One fast-paced technical film weaving Harry Askham's entire 2026 personal computing stack: from typed Nix and terminal graphics to Cacophony, pi-daemon, AHP, ctx, Yoneda, Harbour, Suplex, Chirp and Playground.",
       "icon": "https://a.skh.am/stack/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/stack",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/stack"
     },
     {
       "name": "suplex",
@@ -299,8 +275,7 @@
       "description": "Suplex lists what the multiplexers you already run are holding, on every machine (Rex's terminals, a browser's pages, an agent host's sessions), and lets one workspace of tabs and splits show any of it side by side. It stores the layout and nothing else; each backend keeps its own programs and its own streams.",
       "icon": "https://a.skh.am/suplex/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/suplex",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/suplex"
     },
     {
       "name": "tendril",
@@ -308,8 +283,7 @@
       "description": "Tendril is a stateless Rust CLI that lets agents see and drive desktops: list windows, displays and cameras, capture screenshots, read accessibility elements, type, click and scroll, on Linux, macOS, Windows and Android.",
       "icon": "https://a.skh.am/tendril/assets/favicon.svg",
       "live": true,
-      "source": "https://github.com/harryaskham/tendril",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/tendril"
     },
     {
       "name": "tools",
@@ -317,8 +291,7 @@
       "description": "Tools: a physical-model synth and score language, a rhythm partner, speech synthesis and transcription, terminal handwriting and graphics, key lighting and release automation.",
       "icon": "",
       "live": true,
-      "source": "https://github.com/harryaskham/tools",
-      "made": "agents"
+      "source": "https://github.com/harryaskham/tools"
     },
     {
       "name": "yoneda",
