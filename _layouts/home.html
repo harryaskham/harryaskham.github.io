@@ -12,7 +12,7 @@ layout: default
       <ol class="role-list" aria-label="Experience">
         {%- for role in page.roles -%}
         <li class="role-item{% if role.current %} role-item--current{% endif %}">
-          <span class="role-period">{{ role.start }}&ndash;{% if role.current %}<span class="role-now">{{ role.end }}</span>{% else %}{{ role.end }}{% endif %}</span>
+          <span class="role-period">{{ role.start }}&thinsp;&ndash;&thinsp;{% if role.current %}<span class="role-now">{{ role.end }}</span>{% else %}{{ role.end }}{% endif %}</span>
           <span class="role-detail">
             <span class="role-title">{{ role.title | escape }}</span>
             <span class="role-org-wrap"><span class="role-at">at</span> <a class="role-org" href="{{ role.url | escape }}">{{ role.org | escape }}</a></span>
@@ -30,10 +30,6 @@ layout: default
       {%- if page.cv -%}
       <div class="intro-actions">
         <a class="action-link" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener">
-          <svg class="action-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4 1.75h5.25L12.5 5v9.25H4V1.75Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-            <path d="M9 1.75V5.25h3.5M6.25 8.5h3.5M6.25 11h2.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-          </svg>
           <span class="action-label">Curriculum Vitae</span>
           <span class="action-tag">PDF</span>
           <svg class="action-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
