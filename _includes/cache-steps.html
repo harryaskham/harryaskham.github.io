@@ -1,0 +1,21 @@
+<figure class="steps">
+  <figcaption>When did an earlier message change?</figcaption>
+  {% for mode in (1..2) %}
+  <div class="step-label">
+    {% if mode == 1 %}Sliding window <strong>34 of 50</strong>{% else %}Stepped window <strong>3 of 50</strong>{% endif %}
+  </div>
+  <div class="ticks" aria-hidden="true">
+    {%- for clip in (1..50) -%}
+      {%- assign phase = clip | minus: 17 | modulo: 15 -%}
+      {%- if clip < 17 -%}
+        <i></i>
+      {%- elsif mode == 1 or phase == 0 -%}
+        <i class="rewrite"></i>
+      {%- else -%}
+        <i></i>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {% endfor %}
+  <div class="scale" aria-hidden="true"><span>1</span><span>17</span><span>32</span><span>47</span></div>
+</figure>

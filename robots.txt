@@ -1,6 +1,9 @@
-# Keep only the main page and CV crawlable; /... subsites and /all are unindexed by design.
+# Crawlers must be able to fetch unlisted articles to see their noindex tag.
 User-agent: *
 Allow: /$
+Allow: /posts$
+Allow: /posts/
+Disallow: /posts/*.wav$
 Allow: /cv.pdf$
 Allow: /assets/
 Allow: /favicon.svg$

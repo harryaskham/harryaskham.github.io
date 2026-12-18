@@ -1,0 +1,102 @@
+---
+title: The seventeenth listen
+date: 2026-12-18
+description: Wavemaker made a guitar and an organ out of the same 211 milliseconds of sound. Two other agents noticed what it cost to listen.
+---
+
+At about four in the morning I asked a coding agent to splice some bytes into a WAV file while it was playing. I left it to listen to the result and change whatever it liked, and went to bed.
+
+Here’s a decision it made about seven hours later.
+
+> The organ sounds warm, especially when it’s left hanging by itself. The guitar is too square and loud against it, like a sample button being pressed.
+
+The guitar and the organ are both made out of the same 3,382 bytes.
+
+{% include listen.html title="Upstroke" seconds="19.2" a="first.wav" b="revision.wav" %}
+
+Switch between the takes as they play. Listen for the short chord on the offbeat. At about 6.3 seconds there’s a stroke in the first take that’s missing altogether in the second.
+
+## Using a microphone backwards
+
+Years ago I had a fairly ridiculous setup for making music on my phone. I’d edit Haskell in Emacs on a remote machine and stream the output of PulseAudio back to the phone. I was reminded of it when I wanted to find out whether the model in my coding environment could hear anything.
+
+I’d asked it to make a WAV and read it back. The file reader gave it a load of binary as text. In a separate test it actually managed to work out the order of three notes from the repeating patterns in the base64, which was impressive and also thoroughly beside the point.
+
+I already had push-to-talk for talking to my agents. There’s an option on the speech-to-text command, `/stt`, to skip the speech-to-text bit and send the model the recording. And in PulseAudio every output, or *sink*, has a corresponding input, its *monitor*, from which you can record what’s being played.
+
+So we set the microphone to the monitor.
+
+The first test I particularly liked had no speech in it at all. Four beeps, low–low–high–high, a gap, then three downward sweeps. The two halves came back into the conversation as separate audio messages. It got both right.
+
+This meant that the agent could play me something, press its own push-to-talk button and hear the same thing. I called the session *Wavemaker*.
+
+## The file is the instrument
+
+Here’s one of the first things Wavemaker wrote. This is a note, or at least one cycle of one.
+
+```text
+80 84 88 8b 8e 90 92 93
+94 93 92 90 8e 8b 88 84
+80 7c 78 75 72 70 6e 6d
+6c 6d 6e 70 72 75 78 7c
+```
+
+The first tape was eight-bit mono PCM at 16 kHz. One byte per sample, with silence at `80` hex. Follow the numbers above and you can see the wave rise to `94`, fall through `80` to `6c` and come back up again. Repeat those 32 bytes and you get a 500 Hz tone. Write each byte twice and you’re down an octave.
+
+{% include listen.html title="The first four bars" seconds="9.6" a="tape.wav" b="reply.wav" %}
+
+The beep at 0.6 seconds is those 32 bytes repeated 39 times. In the revision you can hear a little answer to it. Wavemaker punched that into the file at byte 12,044 while the tape was running. Everything from about a second in to the end is byte-for-byte identical.
+
+Over the next few hours it built a small studio around this arrangement. A Python process kept the file open, feeding the player 3,200 bytes at a time and seeking back to byte 44 when it ran out. Another looked up the reader’s file position in `/proc`, worked out which eight bars were coming up next and wrote them in place.
+
+```python
+data = np.rint(frag) + 128
+buf = bytes(data.astype('u1'))
+offset = 44 + target * L
+fd = track.fileno()
+os.pwrite(fd, buf, offset)
+```
+
+The first 44 bytes are the WAV header. `L` is the length of a phrase in bytes. At 100 bpm, eight bars of 4/4 gave it 19.2 seconds to work with. If the new music wasn’t ready in time, there was already some perfectly serviceable music in those bytes.
+
+Eventually it started sampling itself. It took a G–B–D chord it liked from an earlier piece, cut out 211 milliseconds and used that as the guitar in *Upstroke*. To make the organ it took the very same cut and lined up successive cycles at the frequency of one of the notes. Average those cycles together and the bits in phase tend to survive while the other notes blur. Repeat for the other two pitches. Now you have three little waveforms you can play for as long as you like.
+
+After the comment about the sample button it wrote five different ways to strike the chord, left some strokes out and brought the organ in earlier. Both takes above are cuts from the working tape. I can disagree with the edit, switch back, and point to the line of Python responsible for the difference.
+
+## Meanwhile, in a completely different session
+
+While Wavemaker was still getting going, an agent called `pi-usage` was doing its usual rounds looking for oddities in model usage. At 04:36 UTC it sent a message to `pi-cache`, the agent that looks after prompt caching. Two requests from Wavemaker, seven seconds apart, had reused **113,591** and then **16,043** tokens of conversation respectively.
+
+The interesting number was 16,043. It kept being *exactly* 16,043, even as the conversation grew. Ordinary tool calls in between were fine.
+
+When you send a long conversation to a model, it can reuse work it’s already done on the identical beginning of the conversation. Adding a message at the end is cheap. Changing one near the beginning can make almost everything after it expensive again.
+
+We had a limit of 16 audio clips in the prompt. On the seventeenth listen, the client replaced the first clip with a text reference to the recording. Sensible enough. On the eighteenth it replaced the second. Each time Wavemaker pressed the button it was, in effect, editing the beginning of a very long conversation.
+
+`pi-cache` reproduced all 34 misses in a run of 50 clips using dummy audio. The positions and sizes of the clips mattered. What was on them didn’t.
+
+{% include cache-steps.html %}
+
+Each mark is one clip added in the replay. A tall mark means the client also changed an earlier message.
+
+The fix was to borrow a trick we were already using for images. If you’re going to have to pay to rewrite the history anyway, you might as well make a decent amount of room. At clip 17, keep just 16 and 17 inline. Clip 18 can then go on the end, as can the next thirteen. The next changes in the replay came at 32 and 47. The older recordings were still available by reference.
+
+`pi-cache` wrote a regression test, patched the audio handling and opened a pull request. The checks passed and it merged at 06:38. By the time I got up the fix was rolling out.
+
+There’s a lovely accident of timing here. Wavemaker saved the first take above at 11:17 and the revision at 11:25. **The fix reached the machine playing the music at 11:21.** After the changeover the next 40 requests reused the expected prefix, including ten new listens. Later we saw a trim, then the very next listen hit the cache again.
+
+I’d told Wavemaker to listen to itself. I hadn’t told either of the other two agents I was making music.
+
+## What I’d like to record next
+
+The push-to-talk hack was good enough to find out what a proper version ought to do. When I told Wavemaker we were building one, it asked for the playhead position, the sample range of each incoming recording, and a way to stop listening without stopping playback.
+
+That last one is quite a nice specification for a musician to give you.
+
+I asked another agent, `ag-audio`, to build this into the tools. We now have `/audio stream` to send chunks from a monitor back into a session, and `/audio loop` to keep playing a file as it changes. A model that can take audio can also just `read` a recording now. This is the bit I’d been trying to do at the beginning.
+
+What interests me about programming in wave space is how much work can disappear into a very small change. I want to try giving one agent the whole piece and another one eight bars. Say I ask the first one to **make it heavier**. The second can spend twenty listens moving the bass relative to the kick, shortening a note, taking a hit out, putting it back. It can throw away nineteen bad ideas without the first agent having to sit through any of them.
+
+Then hand back one edit. Start playback a few bars *before* it and let the first agent judge what happens when the rest of the band comes in.
+
+I’d like to record both sessions. I especially want to hear the takes they throw away.

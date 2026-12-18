@@ -44,6 +44,19 @@ class Links(HTMLParser):
                     local_link(candidate.strip().split()[0], self.source, self.site)
 
 
+def check_unlisted_writing(built):
+    archive = built / "posts/index.html"
+    index = archive.read_text()
+    for page in archive.parent.rglob("*.html"):
+        assert '<meta name="robots" content="noindex, nofollow">' in page.read_text(), f"Indexable: {page}"
+        if page != archive:
+            route = page.parent.relative_to(built).as_posix()
+            assert f'/{route}/"' in index, f"Missing archive link: {page}"
+    for name in ("index.html", "404.html", "all/index.html", "feed.xml"):
+        assert "/posts/" not in (built / name).read_text(), f"Writing exposed by {name}"
+    assert "<entry>" not in (built / "feed.xml").read_text(), "Legacy posts are disabled"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--built", type=Path, help="Jekyll destination to check byte-for-byte")
@@ -77,6 +90,7 @@ def main():
     assert total < MEDIA_BUDGET, "Static assets exceed 25 MB"
     assert models < MODEL_BUDGET, "On-device model/runtime assets exceed 40 MB"
     if args.built:
+        check_unlisted_writing(args.built)
         assert not (args.built / "static").exists(), "Unexpected /static/ output"
     subprocess.run([sys.executable, str(REPO / "scripts/check-alex.py")], check=True)
     # App-specific consistency checks (e.g. Jay's build stamp and vendored model shards).

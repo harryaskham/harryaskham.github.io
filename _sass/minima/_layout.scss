@@ -466,50 +466,7 @@
   transition: color 160ms ease, opacity 160ms ease;
 }
 
-// Optional writing list & post template (rendered if _posts are re-enabled)
-
-.writing {
-  margin-top: clamp(48px, 8vh, 80px);
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-
-.writing-heading {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 16px;
-}
-
-.post-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.post-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--ink);
-
-  &:hover .post-title-link {
-    color: var(--accent);
-  }
-}
-
-.post-title-link {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  transition: color 160ms ease;
-}
+// Article typography
 
 .post-meta {
   font-family: var(--font-mono);
@@ -536,18 +493,11 @@
   }
 }
 
-.post-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5vw, 3.1rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: 0.75rem;
-}
-
 .post-content {
-  color: var(--ink-secondary);
+  color: var(--ink);
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 
   > * + * {
     margin-top: 1.2em;
@@ -563,7 +513,8 @@
   }
 
   h1 { font-size: 2rem; }
-  h2 { font-size: 1.65rem; }
+  h2 { font-size: clamp(2rem, 5vw, 2.4rem); margin-top: 1.4em; }
+  h2 + p { margin-top: 0; }
   h3 { font-size: 1.35rem; }
   h4 { font-size: 1.15rem; font-family: var(--font-body); font-weight: 600; }
 
@@ -672,11 +623,6 @@
 
   .social-media-list {
     gap: 6px 16px;
-  }
-
-  .post-row {
-    flex-direction: column;
-    gap: 2px;
   }
 }
 

@@ -39,9 +39,21 @@ theme: minima
 plugins:
   - jekyll-feed
 
-# Keep blog posts in _posts/ in the repository, but disable them from rendering.
-# Set `published: true` (or remove this block) to restore posts on the site.
+# Share by URL only. New articles live in _writing/<slug>.md, separate
+# from the retired _posts archive and Jekyll's default posts feed.
+collections:
+  writing:
+    output: true
+    permalink: /posts/:name/
+
 defaults:
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: post
+      noindex: true
+      sitemap: false
   - scope:
       path: ""
       type: "posts"
