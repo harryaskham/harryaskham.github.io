@@ -65,7 +65,11 @@ After the comment about the sample button it wrote five different ways to strike
 
 ## Meanwhile, in a completely different session
 
-While Wavemaker was still getting going, an agent called `pi-usage` was doing its usual rounds looking for oddities in model usage. At 04:36 UTC it sent a message to `pi-cache`, the agent that looks after prompt caching. Two requests from Wavemaker, seven seconds apart, had reused **113,591** and then **16,043** tokens of conversation respectively.
+I’d fallen asleep listening to the music. When I woke up it was still playing, and I could see that Wavemaker had been missing the prompt cache over and over again. I was just about to ask for a fix.
+
+It was already fixed.
+
+Here’s what I’d slept through. At 04:36 UTC an agent called `pi-usage`, which keeps an eye on model usage, had sent a message to `pi-cache`, the agent that looks after prompt caching. One request from Wavemaker had reused **113,591** tokens of conversation. Seven seconds later the next one had reused **16,043**.
 
 The interesting number was 16,043. It kept being *exactly* 16,043, even as the conversation grew. Ordinary tool calls in between were fine.
 
@@ -81,19 +85,31 @@ Each mark is one clip added in the replay. A tall mark means the client also cha
 
 The fix was to borrow a trick we were already using for images. If you’re going to have to pay to rewrite the history anyway, you might as well make a decent amount of room. At clip 17, keep just 16 and 17 inline. Clip 18 can then go on the end, as can the next thirteen. The next changes in the replay came at 32 and 47. The older recordings were still available by reference.
 
-`pi-cache` wrote a regression test, patched the audio handling and opened a pull request. The checks passed and it merged at 06:38. By the time I got up the fix was rolling out.
+`pi-cache` wrote a regression test, patched the audio handling and opened a pull request. The checks passed and it merged at 06:38.
 
-There’s a lovely accident of timing here. Wavemaker saved the first take above at 11:17 and the revision at 11:25. **The fix reached the machine playing the music at 11:21.** After the changeover the next 40 requests reused the expected prefix, including ten new listens. Later we saw a trim, then the very next listen hit the cache again.
+The two takes of *Upstroke* at the top of this page happen to fall either side of the rollout. Wavemaker saved the first at 11:17. **The fix reached the machine playing the music at 11:21.** Wavemaker saved the revision at 11:25.
+
+The next 40 requests after the changeover reused the expected prefix, including ten new listens. Later we saw a trim, then the very next listen hit the cache again.
 
 I’d told Wavemaker to listen to itself. I hadn’t told either of the other two agents I was making music.
 
-## What I’d like to record next
+## The next chunk
 
 The push-to-talk hack was good enough to find out what a proper version ought to do. When I told Wavemaker we were building one, it asked for the playhead position, the sample range of each incoming recording, and a way to stop listening without stopping playback.
 
 That last one is quite a nice specification for a musician to give you.
 
 I asked another agent, `ag-audio`, to build this into the tools. We now have `/audio stream` to send chunks from a monitor back into a session, and `/audio loop` to keep playing a file as it changes. A model that can take audio can also just `read` a recording now. This is the bit I’d been trying to do at the beginning.
+
+As I’m writing this, Wavemaker has started using the stream. It’s writing directly in Chirp, my synthesizer and sequencer, and recordings of the output are arriving in the conversation automatically. It no longer has to put down what it’s doing to press the button.
+
+At 17:26:09 it turned the vocal up 2 dB in *Red Gate* and the send to the reverb down 4 dB. At 17:26:20 another ten seconds of music arrived in the session.
+
+> In *Red Gate*, I brought the singer closer and reduced the reverb, and I could hear the difference in the very next chunk.
+
+It kept the edit.
+
+## What I’d like to record next
 
 What interests me about programming in wave space is how much work can disappear into a very small change. I want to try giving one agent the whole piece and another one eight bars. Say I ask the first one to **make it heavier**. The second can spend twenty listens moving the bass relative to the kick, shortening a note, taking a hit out, putting it back. It can throw away nineteen bad ideas without the first agent having to sit through any of them.
 
