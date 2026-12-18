@@ -1,0 +1,28 @@
+---
+layout: default
+title: Posts
+permalink: /posts/
+noindex: true
+sitemap: false
+centered: true
+---
+<section class="intro archive" aria-labelledby="posts-title">
+  <div class="intro-rail" aria-hidden="true"></div>
+  <div class="intro-body">
+    <h1 class="intro-name" id="posts-title">Posts</h1>
+    {% assign articles = site.writing | sort: 'date' | reverse %}
+    <ol class="post-list">
+      {% for article in articles %}
+      <li>
+        <a class="post-row" href="{{ article.url | relative_url }}">
+          <time class="post-meta" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%-d %b %Y" }}</time>
+          <span class="post-title-link">{{ article.title | escape }} <span aria-hidden="true">→</span></span>
+          {% if article.description %}<span class="post-summary">{{ article.description | escape }}</span>{% endif %}
+        </a>
+      </li>
+      {% else %}
+      <li>No posts yet.</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

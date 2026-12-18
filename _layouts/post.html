@@ -1,28 +1,21 @@
 ---
 layout: default
 ---
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="post">
   <header class="post-header">
-    <p class="post-back"><a href="{{ '/' | relative_url }}">← {{ site.title | escape }}</a></p>
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        {{ page.date | date: date_format }}
-      </time>
-      {%- if page.author -%}
-        · <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
-      {%- endif -%}
-      {%- assign words = content | number_of_words -%}
-      {%- assign minutes = words | divided_by: 200 -%}
-      {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
-      · {{ minutes }} min read
-    </p>
+    <p class="post-back"><a href="{{ '/posts/' | relative_url }}">← Posts</a></p>
+    <div class="intro">
+      <div class="intro-rail" aria-hidden="true"></div>
+      <div class="intro-body">
+        <h1 class="intro-name">{{ page.title | escape }}</h1>
+        <p class="post-meta">
+          {{ page.author | default: site.title | escape }} ·
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
+        </p>
+      </div>
+    </div>
   </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  <div class="post-content">
     {{ content }}
   </div>
-
-  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

@@ -6,13 +6,7 @@
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
-    {%- assign is_minimal = false -%}
-    {%- if page.centered -%}
-      {%- assign is_minimal = true -%}
-    {%- elsif page.layout == 'home' and site.posts.size == 0 -%}
-      {%- assign is_minimal = true -%}
-    {%- endif -%}
-    <div class="sheet{% if is_minimal %} sheet--minimal{% endif %}">
+    <div class="sheet{% if page.centered or page.layout == 'home' %} sheet--minimal{% endif %}">
       {%- include header.html -%}
 
       <main id="content" class="page-content" aria-label="Content">

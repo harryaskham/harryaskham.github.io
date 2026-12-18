@@ -1,0 +1,24 @@
+<figure class="listen" aria-label="{{ include.title | escape }}, two takes">
+  <figcaption><cite>{{ include.title | escape }}</cite> <span>{{ include.seconds }} seconds</span></figcaption>
+  <div class="takes">
+    First take<audio controls preload="none" aria-label="First take" src="{{ include.a | prepend: page.url | relative_url }}"></audio>
+    Revision<audio controls preload="none" aria-label="Revision" src="{{ include.b | prepend: page.url | relative_url }}"></audio>
+  </div>
+  <div class="compare" hidden>
+    <div class="transport">
+      <button class="play" type="button" aria-label="Play" title="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <div class="wave">
+        <svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <input type="range" min="0" step="0.1" aria-label="Playback position">
+      </div>
+      <span class="elapsed">0:00</span>
+    </div>
+    <div class="switch" role="group" aria-label="Switch takes at the same position">
+      <button type="button" aria-pressed="true"><span>A</span> First take</button>
+      <button type="button" aria-pressed="false"><span>B</span> Revision</button>
+    </div>
+  </div>
+</figure>
+<script type="module" src="{{ '/assets/listen.js' | relative_url }}"></script>
