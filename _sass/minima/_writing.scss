@@ -161,6 +161,15 @@
   li { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; }
   li a { padding-block: 0.3rem; color: var(--accent); }
   .relay-download { display: inline-block; margin-top: 0.7rem; }
+  small { display: block; color: var(--ink-muted); font-size: 0.9375rem; }
+}
+
+.techno-loop {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  font: 40px var(--font-display);
 }
 
 .step-label, .scale {
