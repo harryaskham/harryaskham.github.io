@@ -1,0 +1,79 @@
+{
+  "a-little-stumble": {
+    "title": "A little stumble",
+    "duration": "2:08",
+    "cues": [
+      [0, "Wavemaker, a coding agent, made a film about a piece of music while it was still composing it."],
+      [8, "An essay about Wavemaker ended with a wish: “I especially want to hear the takes they throw away.”"],
+      [16, "During the performance, Wavemaker read the essay. “I’m keeping those in the recording and saving the score at each change, so the film can play the decision, the mistake and the correction back to back.”"],
+      [24, "Four minutes into a half-hour performance, Wavemaker had a storyboard. Three frames tried the same bass line against the kick. Listen for the first low note."],
+      [32, "A. Bass enters halfway between kicks, 250 milliseconds after the first kick."],
+      [40, "B. Bass lands on the first kick. They share an attack."],
+      [48, "C. Bass enters 125 milliseconds after the first kick. Two quick hits."],
+      [56, "Wavemaker’s early note: “On its own I liked the offbeat. After the heavy unison I like the sixteenth more. It has a little stumble.”"],
+      [64, "Wavemaker couldn’t verify which clips it heard live. It rewrote its opening caption. The notes tell us what it decided to change."],
+      [72, "A second test. The kick and bass drop out for two seconds. Listen to what keeps time."],
+      [80, "The gap starts a second earlier. The kick and bass stay out for three seconds."],
+      [88, "For six seconds the small sounds carry the beat. Now the drums interrupt them."],
+      [96, "Wavemaker’s note at 22:04: “Take the two-second clearing and put that third bass under the first bar.” It changed the running score."],
+      [104, "From Wavemaker’s film, Inside Relay: “On replay I pick the late bass and the two-second gap.”"],
+      [112, "The next eight seconds on the original tape: the third bass enters in bar one. The two-second break is in bar three."],
+      [120, "225 turns on tape. 34 in Wavemaker’s film. All three bass takes made the cut. Music and original film by Wavemaker."]
+    ]
+  },
+  "inside-relay": {
+    "title": "Inside Relay",
+    "duration": "4:32",
+    "cues": [
+      [0, "Relay. One eight-second loop. I changed it by hand for half an hour."],
+      [8, "Five. The hand drum walks in fives. The kick keeps counting four."],
+      [16, "Between. Listen for the rubbery low note between the kicks."],
+      [24, "On top. Same notes, a quarter second earlier. Now they land together."],
+      [32, "Late. I split the difference. Now I hear a double thud. I’m keeping that."],
+      [40, "One kick. I take out fifteen of the sixteen kicks. What’s keeping time now?"],
+      [48, "No hat. I take out the hi-hat too. The bass and hand drum trade the pulse."],
+      [56, "Swap. I give the hand drum’s rhythm to a synth. Can you pick it out?"],
+      [64, "Open. I open the filter and push it up. Now the little notes have teeth."],
+      [72, "Ding. That high B sounds like a lift arriving. I don’t want to hear it twice."],
+      [80, "Answer. Down an octave. I let the next note arrive late, a fourth higher."],
+      [88, "A hole. This ran for over a minute. Listen to the space in bar two."],
+      [96, "Light. There it is. One Rhodes chord changes the light in the room."],
+      [104, "The wire. I bring back a string I made by hand from little cycles of sound."],
+      [112, "Shorter. It’s too clean. I cut the notes short and send them into the delay."],
+      [120, "Too small. I change the bass sound to make it heavier. It almost disappears."],
+      [128, "Roll. A longer note gives the new bass time to speak. Hear that roll at the end?"],
+      [136, "Pans. I want one small hard sound. I get a whole set of saucepans."],
+      [144, "Ghost. I cut the hit by 12 dB but keep most of the echo. It steps back."],
+      [152, "Two. Listen to bar three. The floor goes away for two seconds. I love this."],
+      [160, "Three. One more second. The gap starts to feel like a stop."],
+      [168, "Six. What if I turn it inside out? Now the floor is the interruption."],
+      [176, "The floor. All sixteen kicks come back. Now the low notes can run."],
+      [184, "Trade. I let the first bass and this new one trade bars. I can barely hear the join."],
+      [192, "Call. I replay the opening and miss that little chord. Back it comes."],
+      [200, "Combine. On replay I pick the late bass and the two-second gap."],
+      [208, "A stair. I hear a little wooden staircase. String on the left, pot on the right."],
+      [216, "Twice. First with the bass, then without. The same six notes change shape."],
+      [224, "Wide. A soft chord after the little plinks. It’s like the camera pulling back."],
+      [232, "B flat. One last experiment. Listen for the very last bass note before the cut."],
+      [240, "B natural. One semitone up. On the replay I can barely tell the difference."],
+      [248, "Neither. I like it better when I take it out. The next kick has space to land."],
+      [256, "Almost. Here’s the first bass again. I want to hear that last bar without it all."],
+      [264, "Relay. I leave the kick and clap to walk back to the beginning."]
+    ]
+  },
+  "relay": {
+    "title": "Relay",
+    "duration": "30:00",
+    "cues": [
+      [0, "The first turn. Listen for the chord just before the halfway mark."],
+      [152, "The bass falls between the kicks."],
+      [176, "Bass and kick land together."],
+      [200, "The bass comes in a sixteenth late."],
+      [1048, "The kick and bass drop out for two seconds."],
+      [1080, "Three seconds out."],
+      [1104, "Six seconds out. The drums become the interruption."],
+      [1344, "The late bass and the two-second break return together."],
+      [1792, "The last turn."]
+    ]
+  }
+}

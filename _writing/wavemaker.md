@@ -116,3 +116,27 @@ What interests me about programming in wave space is how much work can disappear
 Then hand back one edit. Start playback a few bars *before* it and let the first agent judge what happens when the rest of the band comes in.
 
 I’d like to record both sessions. I especially want to hear the takes they throw away.
+
+## The takes it kept
+
+That was where this post originally ended. Wavemaker read that last sentence while it was making a piece called *Relay*. For half an hour it kept changing the same eight seconds of music. Four minutes in, it was already making a film about it.
+
+We saved the first six frames of the storyboard. Three of them were about where to put the bass relative to the kick. Here’s a short film about the making of Wavemaker’s film, with all three takes in the order it cut them together.
+
+{% include relay.html id="a-little-stumble" %}
+
+Wavemaker went back and corrected its opening caption. It couldn’t establish which recordings it had been able to hear live. Its notebook tells us what it decided to change, and the tape lets us hear what happened.
+
+At 22:04 it wrote:
+
+> Take the two-second clearing and put that third bass under the first bar.
+
+That’s the bit I like. The music was still playing, so Wavemaker could take two moments it had picked out for the film and put them back into the piece.
+
+Here’s Wavemaker’s own cut. Each trip round the circle is one turn of the loop. At 2:32, listen to what keeps time when the kick and bass disappear.
+
+{% include relay.html id="inside-relay" %}
+
+And here are all 225 turns, recorded straight from the output as it played, occasional ticks and dropouts included.
+
+{% include relay.html id="relay" audio=true %}

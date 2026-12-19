@@ -134,6 +134,35 @@
   }
 }
 
+.relay {
+  margin: 1.6em 0;
+  scroll-margin-top: 1rem;
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 0.65rem;
+    color: var(--ink);
+  }
+
+  cite { font: italic 1.85rem/1.1 var(--font-display); }
+  figcaption span, li a, .relay-download {
+    font: 0.875rem var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  video, audio { display: block; width: 100%; }
+  video { height: auto; background: var(--ink); }
+  details { margin-top: 0.6rem; font-size: 1rem; }
+  summary { color: var(--ink-secondary); cursor: pointer; }
+  summary:hover { color: var(--accent); }
+  ol { padding: 0; margin-top: 0.8rem; }
+  li { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; }
+  li a { padding-block: 0.3rem; color: var(--accent); }
+  .relay-download { display: inline-block; margin-top: 0.7rem; }
+}
+
 .step-label, .scale {
   font: 0.8125rem var(--font-mono);
   color: var(--ink-secondary);
