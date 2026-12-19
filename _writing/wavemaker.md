@@ -1,34 +1,36 @@
 ---
 title: The seventeenth listen
 date: 2026-12-18
-description: Wavemaker made a guitar and an organ out of the same 211 milliseconds of sound. Two other agents noticed what it cost to listen.
+description: I fed a coding agent’s music back to Astra 6.3 as audio, a few seconds at a time, and left it to change whatever it liked.
 ---
 
-At about four in the morning I asked a coding agent to splice some bytes into a WAV file while it was playing. I left it to listen to the result and change whatever it liked, and went to bed.
+I’d been making music with coding agents for a while. They could write a synthesizer, render a few bars and measure how much energy there was in the bass. If I asked for a heavier sound, they could make an educated guess at what to change. I’d listen to find out whether it worked.
 
-Here’s a decision it made about seven hours later.
+With Astra 6.3 I could feed the actual bytes of the recording back to the model as audio input. We sent a few seconds at a time, interleaving clips of the agent’s own music with the code it was writing. The music kept playing between clips. Listening back like this seemed to give the agent a sense of time passing as it worked.
+
+Astra gave every appearance of hearing the result and forming its own opinions about it. At about four in the morning I asked it to keep splicing new sounds into a WAV file as it played, changing whatever it liked, and went to bed.
+
+About seven hours later it was working on this passage:
 
 > The organ sounds warm, especially when it’s left hanging by itself. The guitar is too square and loud against it, like a sample button being pressed.
 
-The guitar and the organ are both made out of the same 3,382 bytes.
+It had made both instruments out of the same 3,382 bytes.
 
 {% include listen.html title="Upstroke" seconds="19.2" a="first.wav" b="revision.wav" %}
 
 Switch between the takes as they play. Listen for the short chord on the offbeat. At about 6.3 seconds there’s a stroke in the first take that’s missing altogether in the second.
 
-## Using a microphone backwards
+## Getting audio into the session
 
-Years ago I had a fairly ridiculous setup for making music on my phone. I’d edit Haskell in Emacs on a remote machine and stream the output of PulseAudio back to the phone. I was reminded of it when I wanted to find out whether the model in my coding environment could hear anything.
+My first attempt was to ask the agent to make a WAV file and read it back. The file reader treated the bytes as text. In a separate test Astra even managed to work out the order of three notes from the repeating patterns in the base64.
 
-I’d asked it to make a WAV and read it back. The file reader gave it a load of binary as text. In a separate test it actually managed to work out the order of three notes from the repeating patterns in the base64, which was impressive and also thoroughly beside the point.
+I already had push-to-talk for talking to my agents. The speech-to-text command, `/stt`, had an option to send the recording in place of the transcript. The recording was still encoded as base64, but it went into an `input_audio` part of the request, so Astra received it as sound.
 
-I already had push-to-talk for talking to my agents. There’s an option on the speech-to-text command, `/stt`, to skip the speech-to-text bit and send the model the recording. And in PulseAudio every output, or *sink*, has a corresponding input, its *monitor*, from which you can record what’s being played.
+Years ago I’d used PulseAudio to make music on my phone. I’d edit Haskell in Emacs on a remote machine and stream the output back to the phone. Every PulseAudio output, or *sink*, has a corresponding input, its *monitor*, from which you can record what’s playing. This time we selected the monitor as the agent’s microphone.
 
-So we set the microphone to the monitor.
+In one test we sent four beeps, low–low–high–high, a gap, then three downward sweeps. The two halves arrived as separate audio messages. Astra identified both correctly.
 
-The first test I particularly liked had no speech in it at all. Four beeps, low–low–high–high, a gap, then three downward sweeps. The two halves came back into the conversation as separate audio messages. It got both right.
-
-This meant that the agent could play me something, press its own push-to-talk button and hear the same thing. I called the session *Wavemaker*.
+The agent could now play me something and press its own push-to-talk button to listen in. I called the session *Wavemaker*.
 
 ## The file is the instrument
 
@@ -97,11 +99,11 @@ I’d told Wavemaker to listen to itself. I hadn’t told either of the other tw
 
 The push-to-talk hack was good enough to find out what a proper version ought to do. When I told Wavemaker we were building one, it asked for the playhead position, the sample range of each incoming recording, and a way to stop listening without stopping playback.
 
-That last one is quite a nice specification for a musician to give you.
-
 I asked another agent, `ag-audio`, to build this into the tools. We now have `/audio stream` to send chunks from a monitor back into a session, and `/audio loop` to keep playing a file as it changes. A model that can take audio can also just `read` a recording now. This is the bit I’d been trying to do at the beginning.
 
-As I’m writing this, Wavemaker has started using the stream. It’s writing directly in Chirp, my synthesizer and sequencer, and recordings of the output are arriving in the conversation automatically. It no longer has to put down what it’s doing to press the button.
+Wavemaker was by then writing directly in Chirp, my synthesizer and sequencer. To approximate a continuous stream we kept a recorder running and inserted successive clips into the model’s context between tool calls. Each clip came with its capture time and the range of samples it covered.
+
+On an eight-second loop the same chord can turn up twice in a ten-second clip. By the time you’ve made an edit, the phrase you were working on may have gone by again. You have to wait for it to come round to hear what you’ve done.
 
 At 17:26:09 it turned the vocal up 2 dB in *Red Gate* and the send to the reverb down 4 dB. At 17:26:20 another ten seconds of music arrived in the session.
 
@@ -131,7 +133,7 @@ At 22:04 it wrote:
 
 > Take the two-second clearing and put that third bass under the first bar.
 
-That’s the bit I like. The music was still playing, so Wavemaker could take two moments it had picked out for the film and put them back into the piece.
+The music was still playing, so Wavemaker could take two moments it had picked out for the film and put them back into the piece.
 
 Here’s Wavemaker’s own cut. Each trip round the circle is one turn of the loop. At 2:32, listen to what keeps time when the kick and bass disappear.
 
