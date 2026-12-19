@@ -1,0 +1,34 @@
+{%- assign item = site.data.relay[include.id] -%}
+{%- assign base = page.url | append: 'relay/' | append: include.id -%}
+{%- if include.audio -%}
+  {%- assign media = base | append: '.mp3' | relative_url -%}
+{%- else -%}
+  {%- assign media = base | append: '.mp4' | relative_url -%}
+{%- endif -%}
+<figure class="relay" id="{{ include.id }}">
+  <figcaption>
+    <cite>{{ item.title | escape }}</cite>
+    <span>{{ item.duration }}</span>
+  </figcaption>
+  {% if include.audio %}
+  <audio controls preload="none" aria-label="{{ item.title | escape }}" src="{{ media }}"></audio>
+  {% else %}
+  <video controls playsinline preload="none" width="1280" height="720" aria-label="{{ item.title | escape }}"
+         poster="{{ base | append: '.jpg' | relative_url }}" src="{{ media }}"></video>
+  {% endif %}
+  <details>
+    <summary>{% if include.audio %}Listening guide{% else %}Read along{% endif %}</summary>
+    <ol>
+      {% for cue in item.cues %}
+      {%- assign seconds = cue[0] | modulo: 60 | prepend: '0' | slice: -2, 2 -%}
+      <li>
+        <a href="{{ media }}#t={{ cue[0] }}" data-at="{{ cue[0] }}">{{ cue[0] | divided_by: 60 }}:{{ seconds }}</a>
+        <span>{{ cue[1] | escape }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% if include.audio %}
+  <a class="relay-download" href="{{ media }}" download="Relay.mp3">Download MP3 · 57.6 MB</a>
+  {% endif %}
+</figure>

@@ -4,6 +4,9 @@ Allow: /$
 Allow: /posts$
 Allow: /posts/
 Disallow: /posts/*.wav$
+Disallow: /posts/*.mp3$
+Disallow: /posts/*.mp4$
+Disallow: /posts/*.jpg$
 Allow: /cv.pdf$
 Allow: /assets/
 Allow: /favicon.svg$

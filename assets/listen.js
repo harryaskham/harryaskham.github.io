@@ -1,5 +1,29 @@
 // Keep both takes on one audio clock. Change the mix, not the playhead.
 let active, context;
+
+// Keep native players and the A/B transport from playing over one another.
+const players = document.querySelectorAll('.post-content audio, .post-content video');
+function pauseOthers(current) {
+  if (active) active();
+  for (const player of players) {
+    if (player !== current && !player.paused) player.pause();
+  }
+}
+for (const player of players) {
+  player.addEventListener('play', () => pauseOthers(player));
+}
+
+for (const link of document.querySelectorAll('.relay a[data-at]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const player = link.closest('.relay').querySelector('video, audio');
+    event.preventDefault();
+    player.currentTime = Number(link.dataset.at);
+    player.play().catch(() => player.focus());
+    player.scrollIntoView({ block: 'nearest' });
+  });
+}
+
 async function compare(figure) {
   const fallback = figure.querySelector('.takes');
   const controls = figure.querySelector('.compare');
@@ -77,7 +101,7 @@ async function compare(figure) {
     stop(position());
   }
   function start() {
-    if (active) active();
+    pauseOthers();
     active = pause;
     const when = context.currentTime + 0.015;
     startTime = when - offset;
