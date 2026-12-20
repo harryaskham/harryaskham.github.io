@@ -1,0 +1,21 @@
+{% assign toys = 'fugue,voxface,fluid,sliderule,shortwave,galton' | split: ',' %}
+{% assign names = 'Fugue,VoxFace,Vorticity,Slide Rule,Shortwave,Galton' | split: ',' %}
+<figure class="plates" aria-label="Playground contact sheet">
+  <figcaption>Six instruments <span>16–20 Dec 2026</span></figcaption>
+  {% for state in (0..2) %}
+    {% assign phase = 'before,during,after' | split: ',' %}
+    {% assign labels = 'Before,Version 3,Repairs' | split: ',' %}
+    <input type="radio" name="edition" id="edition-{{ state }}" {% if state == 1 %}checked{% endif %}>
+    <label for="edition-{{ state }}">{{ labels[state] }}</label>
+  {% endfor %}
+  {% for stage in phase %}
+  <div class="proof-sheet">
+    {% assign edition = labels[forloop.index0] %}
+    {% for toy in toys %}
+      {% assign file = page.url | append: toy | append: '-' | append: stage | append: '.webp' | relative_url %}
+      <a href="{{ file }}"><img src="{{ file }}" alt="{{ names[forloop.index0] }}, {{ edition }}" width="1120" height="740"><span>{{ names[forloop.index0] }}</span></a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <small>Same six front doors, in the same order. Select an image to enlarge it. Local captures with live services disconnected.</small>
+</figure>

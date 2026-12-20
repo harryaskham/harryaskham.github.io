@@ -1,8 +1,8 @@
 <figure class="listen" aria-label="{{ include.title | escape }}, two takes">
   <figcaption><cite>{{ include.title | escape }}</cite> <span>{{ include.seconds }} seconds</span></figcaption>
   <div class="takes">
-    First take<audio controls preload="none" aria-label="First take" src="{{ include.a | prepend: page.url | relative_url }}"></audio>
-    Revision<audio controls preload="none" aria-label="Revision" src="{{ include.b | prepend: page.url | relative_url }}"></audio>
+    {{ include.first | default: 'First take' | escape }}<audio controls preload="none" aria-label="{{ include.first | default: 'First take' | escape }}" src="{{ include.a | prepend: page.url | relative_url }}"></audio>
+    {{ include.second | default: 'Revision' | escape }}<audio controls preload="none" aria-label="{{ include.second | default: 'Revision' | escape }}" src="{{ include.b | prepend: page.url | relative_url }}"></audio>
   </div>
   <div class="compare" hidden>
     <div class="transport">
@@ -16,8 +16,8 @@
       <span class="elapsed">0:00</span>
     </div>
     <div class="switch" role="group" aria-label="Switch takes at the same position">
-      <button type="button" aria-pressed="true"><span>A</span> First take</button>
-      <button type="button" aria-pressed="false"><span>B</span> Revision</button>
+      <button type="button" aria-pressed="true">{% unless include.first == 'Take A' %}<span>A</span> {% endunless %}{{ include.first | default: 'First take' | escape }}</button>
+      <button type="button" aria-pressed="false">{% unless include.second == 'Take B' %}<span>B</span> {% endunless %}{{ include.second | default: 'Revision' | escape }}</button>
     </div>
   </div>
 </figure>
