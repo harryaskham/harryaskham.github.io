@@ -76,6 +76,9 @@ dialog h2 { font: bold 1.15rem/1.24 'Trebuchet MS', system-ui, sans-serif; margi
   .shops a { padding-inline: 10px; font-size: .9rem; gap: 5px }
   section { gap: 12px }
 }
+@media (min-width: 841px) and (max-width: 1078px) {
+  section:has(article:nth-child(4)) { grid-template-columns: 1fr 1fr }
+}
 @media (max-width: 840px), (max-width: 1080px) and (min-width: 841px) and (orientation: portrait) {
   header, main, footer { width: min(calc(100% - 28px), 580px) }
   section { grid-template-columns: minmax(0, 1fr) }
