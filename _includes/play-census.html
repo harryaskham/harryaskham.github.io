@@ -1,0 +1,16 @@
+<figure class="play-census">
+  <figcaption>Pages with at least two buttons marked Play</figcaption>
+  {% for snapshot in site.data.playground %}
+    <div>
+      <strong>{{ snapshot.count }}</strong>
+      <span>{{ snapshot.date }}</span>
+      <svg viewBox="0 0 172 64" aria-hidden="true" focusable="false">
+        <pattern id="paper-{{ forloop.index }}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="var(--border-strong)"/></pattern>
+        <rect fill="url(#paper-{{ forloop.index }})" width="172" height="64"/>
+        {% assign cells = snapshot.mask | split: '' %}
+        <path fill="currentColor" d="{% for cell in cells %}{% if cell == '1' %}M{{ forloop.index0 | modulo: 43 | times: 4 }},{{ forloop.index0 | divided_by: 43 | times: 4 }}h3v3h-3z{% endif %}{% endfor %}"/>
+      </svg>
+    </div>
+  {% endfor %}
+  <small>One square per app, alphabetically. I counted buttons whose text was exactly “Play” in each of the 688 start pages, including hidden controls. They needn’t be visible together.</small>
+</figure>

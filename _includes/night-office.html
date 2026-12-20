@@ -1,0 +1,26 @@
+<figure class="night-office">
+  <figcaption>The night shift <span>19 Dec · UTC</span></figcaption>
+  <svg viewBox="0 0 640 272" role="img" aria-label="Files under Panopticon/Office on 19 December: 40 at midnight, 244 at 02:29 with the first big merge, 369 at the end of the day.">
+    <g transform="translate(20 10)">
+      <g fill="none" stroke="#39495b"><path d="M0 8V200H600V8M150 8V200M300 8V200M450 8V200"/></g>
+      {% assign file_count = 'M0 180.8H62V82.9H70V80.5H93V77.6H111V75.2H124V71.4H146V70.4H169V69H186V65.6H202V62.7H236V58.9H263V55.5H281V52.2H335V47.4H366V45.9H379V45.4H384V43.5H391V41.6H403V41.1H405V39.2H410V38.7H422V38.2H426V37.8V37.3H436V36.3H439V35.4H449V34.9H451V33.9H460V32.5H472V31H482V29.6H491V28.6H501V27.2H521V26.2H542V24.8H552V23.4H560V22.9H600' %}
+      <path fill="#e7a250" opacity=".14" d="{{ file_count }}V200H0Z"/>
+      <path fill="none" stroke="#ffbf72" stroke-width="3" d="{{ file_count }}"/>
+      <g fill="#ffe6bd" font-size="35">
+        <text x="5" y="163">40</text><text x="78" y="123">244</text><text x="587" y="69" text-anchor="end">369 files</text>
+      </g>
+      <g fill="#c8d4df" font-size="23" text-anchor="middle">
+        <text x="0" y="239" text-anchor="start">00</text><text x="150" y="239">06</text><text x="300" y="239">12</text><text x="450" y="239">18</text><text x="600" y="239" text-anchor="end">24</text>
+      </g>
+    </g>
+  </svg>
+  <img alt="Illustration of the office at night: the computer, wastebasket and tea train" src="{{ 'office.webp' | prepend: page.url | relative_url }}" width="1280" height="536">
+  <dl>
+    <dt>02:29</dt><dd>The Observation Car arrives.</dd>
+    <dt>15:08</dt><dd>The original office returns, with an exit.</dd>
+    <dt>18:53</dt><dd>The ceiling fan becomes navigable.</dd>
+    <dt>20:49</dt><dd>The wastebasket gets a replay camera.</dd>
+    <dt>22:04</dt><dd>The tea train enters service.</dd>
+  </dl>
+  <small>Files in <code>Panopticon/Office</code> on the main branch, by merge time. The first jump includes 37 passes merged together. Illustration from the day’s commit log.</small>
+</figure>

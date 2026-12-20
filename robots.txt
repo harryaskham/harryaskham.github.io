@@ -7,6 +7,7 @@ Disallow: /posts/*.wav$
 Disallow: /posts/*.mp3$
 Disallow: /posts/*.mp4$
 Disallow: /posts/*.jpg$
+Disallow: /posts/*.webp$
 Allow: /cv.pdf$
 Allow: /assets/
 Allow: /favicon.svg$
