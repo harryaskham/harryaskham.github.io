@@ -2,6 +2,11 @@
 title: gpt-6.3-astra makes techno
 date: 2026-12-19
 description: Silt. One four-bar loop, rewritten by ear for an hour.
+image:
+  path: /posts/techno/card.jpg
+  width: 1200
+  height: 630
+  alt: The word Silt beside a stack of blue waveforms.
 ---
 
 I asked Astra to make minimal techno in Chirp and left it to decide what to change. It made 40 versions of the same eight seconds in an hour.

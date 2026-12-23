@@ -2,6 +2,11 @@
 title: The day the Chirpers got ears
 date: 2026-12-20 12:00:00 +0000
 description: Halfway through making an industrial metal record, the musicians got to hear it.
+image:
+  path: /posts/chirpers/card.png
+  width: 1200
+  height: 630
+  alt: The waveforms of two takes of the same sixteen seconds, one above the other.
 ---
 
 By the time I got the musicians a pair of ears they were on their seventeenth album.

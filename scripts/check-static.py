@@ -4,6 +4,7 @@ import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
@@ -44,6 +45,33 @@ class Links(HTMLParser):
                     local_link(candidate.strip().split()[0], self.source, self.site)
 
 
+def picture_size(data):
+    """Width and height of a PNG or JPEG."""
+    if data.startswith(b"\x89PNG"):
+        return struct.unpack(">II", data[16:24])
+    at = 2
+    while data[at] == 0xFF:
+        marker, length = data[at + 1], struct.unpack(">H", data[at + 2:at + 4])[0]
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            height, width = struct.unpack(">HH", data[at + 5:at + 9])
+            return width, height
+        at += 2 + length
+
+
+def check_link_picture(page, built):
+    """A shared link is the only way in to an essay, so it brings a picture."""
+    meta = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"', page.read_text()))
+    assert meta.get("og:image", "").startswith("https://"), f"Give it an image: in its front matter: {page}"
+    route = page.parent.relative_to(built).as_posix()
+    file = page.parent / urlsplit(meta["og:image"]).path.partition(f"/{route}/")[2]
+    assert file.is_file(), f"Keep the link picture beside the essay's media: {page}: {meta['og:image']}"
+    data = file.read_bytes()
+    assert picture_size(data) == (1200, 630), f"A link picture is 1200 by 630: {file}"
+    assert len(data) < 300_000, f"WhatsApp drops link pictures over 300 KB: {file}"
+    assert meta.get("og:image:alt"), f"Describe the link picture (alt): {page}"
+    assert meta.get("twitter:card") == "summary_large_image", f"Small link picture: {page}"
+
+
 def check_unlisted_writing(built):
     archive = built / "posts/index.html"
     index = archive.read_text()
@@ -52,6 +80,7 @@ def check_unlisted_writing(built):
         if page != archive:
             route = page.parent.relative_to(built).as_posix()
             assert f'/{route}/"' in index, f"Missing archive link: {page}"
+            check_link_picture(page, built)
     for name in ("index.html", "404.html", "all/index.html", "feed.xml"):
         assert "/posts/" not in (built / name).read_text(), f"Writing exposed by {name}"
     assert "<entry>" not in (built / "feed.xml").read_text(), "Legacy posts are disabled"

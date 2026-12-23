@@ -113,6 +113,27 @@ node _tests/jay-smoke.mjs   # AFTER EVERY DEPLOY: live CDN build consistency + n
 JAY_URL=http://127.0.0.1:4000/jay/ node _tests/jay-crossbrowser.mjs # Firefox + WebKit
 ```
 
+## Essays and link pictures
+
+Essays live in `_writing/<slug>.md` and publish at `/posts/<slug>/`, unlisted and
+`noindex`. A shared link is the only way in, so each one names the picture that
+the link shows in X, WhatsApp, Slack and Discord:
+
+```yaml
+image:
+  path: /posts/<slug>/card.png   # or card.jpg: exactly 1200×630, under 300 KB
+  width: 1200
+  height: 630
+  alt: What the picture shows.
+```
+
+Use a picture from the essay, or one drawn from its material. The build fails
+without it (`check_link_picture` in `scripts/check-static.py`).
+
+`robots.txt` has a separate group for the apps that draw link previews. X and
+Slack obey it, so a path closed to them there shows no picture for any site under
+a.skh.am. Search engines and other crawlers still follow the closed `*` group.
+
 ## /all — index of everything under a.skh.am
 
 Keep `/all/` out of search engines (robots.txt and an explicit `noindex, nofollow`).
