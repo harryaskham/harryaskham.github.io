@@ -130,6 +130,10 @@ image:
 Use a picture from the essay, or one drawn from its material. The build fails
 without it (`check_link_picture` in `scripts/check-static.py`).
 
+`{% include listen.html title="…" seconds="16" a="one.wav" b="two.wav" take_a="v10" take_b="v30" %}`
+plays two takes on one clock. The build draws both waveforms from the WAV files
+(`_plugins/waveform.rb`), and nothing is downloaded until someone presses Play.
+
 `robots.txt` has a separate group for the apps that draw link previews. X and
 Slack obey it, so a path closed to them there shows no picture for any site under
 a.skh.am. Search engines and other crawlers still follow the closed `*` group.
@@ -154,8 +158,20 @@ sites are included without a GitHub source button. The root inventory is derived
   Playground launcher JSON. The browser creates Playground rows in batches of 50.
   Add other individual guides or aliases in `_tools/atlas.json`; keys are viewer
   routes, not arbitrary URLs. Edit that file for the journey stops and films too.
-  Film posters are local 520×292 WebP stills; keep the video URLs on links only
-  until Play. The four chapter prints come from `_tests/atlas-prints.py` (Pillow
+  Keep the video URLs on links only until Play.
+- **Films**: a site names its own, newest first, and /all shows the first two. Put
+  `<meta name="a.skh.am:films" content="films.json">` in its front page, and beside
+  it `films.json`, with addresses relative to that file:
+  `[{"title": "Full Stack", "length": "7:08", "film": "v10/full-stack.mp4", "still": "v10/poster.jpg"}]`.
+  A still is 16:9, best 520 to 1040 wide. Sites that name none keep their entries in
+  `_tools/atlas.json`, whose stills are local 520×292 WebP files.
+- **Corrections**: `sites` in `_tools/atlas.json` replaces what a site says about
+  itself, for one whose front page only redirects.
+- **Link pictures**: refresh prints the sites whose front page names no picture for
+  shared links (`og:image`, full https address); the daily run puts the same line in
+  its summary. `no_picture` in `_tools/atlas.json` leaves a site out of that list.
+
+The four chapter prints on `/all` come from `_tests/atlas-prints.py` (Pillow
   and NumPy; not a build dependency). Shared markup is in `_tools/atlas.html`.
 
 For browser checks, serve `static/` locally and run

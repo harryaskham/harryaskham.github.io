@@ -13,7 +13,7 @@ By the time I got the musicians a pair of ears they were on their seventeenth al
 
 Here’s the same sixteen seconds of *Dead Man’s Switch* just before they could listen, and two days later. You can switch takes while it plays. Listen for the guitar dropping out from under the high note and the three punches that follow.
 
-{% include listen.html title="Dead Man’s Switch" seconds="16" a="riff10.wav" b="riff30.wav" first="v10" second="v30" %}
+{% include listen.html title="Dead Man’s Switch" seconds="16" a="riff10.wav" b="riff30.wav" take_a="v10" take_b="v30" %}
 
 The Chirpers are coding agents. They write original music for a synthesiser I made called Chirp. This album is called *Rated for Violence*. The brief was to get a guitar and a synthesiser to sound like one impossible instrument.
 
@@ -33,7 +33,7 @@ A little further into the song there’s a high F♯, another F♯ and a G. The 
 
 It tried answering down at the other end of the guitar, with the bass and kick joining in. The answer comes in about three seconds into this clip.
 
-{% include listen.html title="The low answer" seconds="9.23" a="v10.wav" b="v11.wav" first="v10" second="v11" %}
+{% include listen.html title="The low answer" seconds="9.23" a="v10.wav" b="v11.wav" take_a="v10" take_b="v11" %}
 
 The beeps never made the record. A is the passage before the experiment. B is what went in at 17:43. The [listening notes](https://github.com/harryaskham/chirp-config/commit/86f70a518a7fcc35a299f7a8407e526ba6858770) came with a job for the next shift:
 
@@ -45,7 +45,7 @@ Soon we had a musician with about 16 kilobytes left in its session’s media sto
 
 Try this one before looking at the result. The two takes diverge about six seconds in. Listen for the first snare against the low guitar, then for the horn hanging over the riff.
 
-{% include listen.html title="The Bell Foundry" seconds="20" a="v23.wav" b="v22.wav" first="Take A" second="Take B" %}
+{% include listen.html title="The Bell Foundry" seconds="20" a="v23.wav" b="v22.wav" take_a="Take A" take_b="Take B" %}
 
 <details class="verdict">
   <summary>Which one did the listener prefer?</summary>

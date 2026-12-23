@@ -24,8 +24,16 @@ for (const link of document.querySelectorAll('.relay a[data-at]')) {
   });
 }
 
-async function compare(figure) {
+// Heights drawn from each recording while the site was built (_plugins/waveform.rb).
+const SCALE = '0123456789abcdefghijklmnopqrstuvwxyzABCDE';
+const outline = wave => [...wave].map((bar, i) => {
+  const h = SCALE.indexOf(bar);
+  return `M${i * 4 + 2} ${40 - h}v${2 * h}`;
+}).join('');
+
+function compare(figure) {
   const fallback = figure.querySelector('.takes');
+  const takes = [...fallback.querySelectorAll('audio')];
   const controls = figure.querySelector('.compare');
   const play = controls.querySelector('.play');
   const buttons = [...controls.querySelectorAll('.switch button')];
@@ -33,48 +41,25 @@ async function compare(figure) {
   const clock = controls.querySelector('.elapsed');
   const wave = controls.querySelector('.wave');
   const path = wave.querySelector('path');
-  context ??= new AudioContext();
-  const buffers = await Promise.all([...fallback.querySelectorAll('audio')].map(async audio => {
-    const response = await fetch(audio.src);
-    if (!response.ok) throw new Error(response.status);
-    return context.decodeAudioData(await response.arrayBuffer());
-  }));
-  const duration = buffers[0].duration;
-  seek.max = duration;
+  const shapes = takes.map(take => outline(take.dataset.wave));
+  const buffers = [], loads = [], gains = [], sources = [];
+  let duration = Number(seek.max), take = 0, playing = false, startTime, offset = 0, frame;
 
-  // Draw the peak envelope of each take, using the same amplitude scale.
-  const shapes = buffers.map(buffer => {
-    const data = buffer.getChannelData(0);
-    let d = '';
-    for (let x = 0; x < 800; x += 4) {
-      const start = Math.floor(x * data.length / 800);
-      const end = Math.floor((x + 4) * data.length / 800);
-      let peak = 0;
-      for (let i = start; i < end; i++) peak = Math.max(peak, Math.abs(data[i]));
-      const h = Math.min(40, Math.round(peak * 72) + 1);
-      d += `M${x + 2} ${40 - h}v${2 * h}`;
-    }
-    return d;
-  });
-  const gains = buffers.map((_, i) => {
-    const gain = context.createGain();
-    gain.gain.value = i === 0 ? 1 : 0;
-    gain.connect(context.destination);
-    return gain;
-  });
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    const now = context.currentTime;
-    gains.forEach(({gain}, i) => {
-      gain.setTargetAtTime(i === index ? 1 : 0, now, 0.008);
-      buttons[i].setAttribute('aria-pressed', i === index);
+  // Nothing is downloaded until someone presses Play. The take they are on comes
+  // first; the other joins it on the same clock as soon as it arrives.
+  function load(i) {
+    return loads[i] ??= fetch(takes[i].src).then(async response => {
+      if (!response.ok) throw new Error(response.status);
+      buffers[i] = await context.decodeAudioData(await response.arrayBuffer());
+      gains[i] = context.createGain();
+      gains[i].gain.value = 0;
+      gains[i].connect(context.destination);
+      if (playing) join(i);
     });
-    path.setAttribute('d', shapes[index]);
-  }));
-  path.setAttribute('d', shapes[0]);
-
-  let sources = [], startTime, offset = 0, frame;
+  }
   function position() {
-    return sources.length ? Math.max(0, Math.min(context.currentTime - startTime, duration)) : offset;
+    return playing && startTime !== undefined
+      ? Math.max(0, Math.min(context.currentTime - startTime, duration)) : offset;
   }
   function draw() {
     const t = position();
@@ -82,17 +67,40 @@ async function compare(figure) {
     seek.setAttribute('aria-valuetext', `${t.toFixed(1)} seconds`);
     wave.style.setProperty('--played', `${t / duration * 100}%`);
     clock.textContent = `0:${String(Math.floor(t)).padStart(2, '0')}`;
-    if (sources.length) frame = requestAnimationFrame(draw);
+    if (playing) frame = requestAnimationFrame(draw);
+  }
+  // Hear the chosen take. Until it has arrived, keep hearing the other one.
+  function mix() {
+    const heard = sources[take] ? take : 1 - take;
+    gains.forEach(({gain}, i) => gain.setTargetAtTime(i === heard ? 1 : 0, context.currentTime, 0.008));
+  }
+  function join(i) {
+    const when = context.currentTime + 0.015;
+    startTime ??= when - offset;
+    if (when - startTime >= buffers[i].duration) return;
+    const source = sources[i] = context.createBufferSource();
+    source.buffer = buffers[i];
+    source.connect(gains[i]);
+    source.onended = () => stop(0);
+    source.start(when, when - startTime);
+    mix();
   }
   function stop(at) {
     cancelAnimationFrame(frame);
-    for (const source of sources) {
+    for (const source of sources.splice(0)) {
+      if (!source) continue;
       source.onended = null;
       source.stop();
     }
-    sources = [];
+    for (const {gain} of gains.filter(Boolean)) {
+      gain.cancelScheduledValues(0);
+      gain.value = 0;
+    }
+    playing = false;
+    startTime = undefined;
     if (active === pause) active = null;
     offset = at;
+    play.removeAttribute('aria-busy');
     play.title = 'Play';
     play.setAttribute('aria-label', play.title);
     draw();
@@ -103,38 +111,49 @@ async function compare(figure) {
   function start() {
     pauseOthers();
     active = pause;
-    const when = context.currentTime + 0.015;
-    startTime = when - offset;
-    sources = buffers.map((buffer, i) => {
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(gains[i]);
-      source.start(when, offset);
-      return source;
-    });
-    sources[0].onended = () => stop(0);
+    playing = true;
     play.title = 'Pause';
     play.setAttribute('aria-label', play.title);
+    takes.forEach((_, i) => buffers[i] && join(i));
     draw();
   }
+  function giveUp() {
+    if (playing) pause();
+    controls.hidden = true;
+    fallback.hidden = false;
+  }
   play.addEventListener('click', async () => {
-    if (sources.length) return pause();
+    if (playing) return pause();
     try {
-      await context.resume();
+      context ??= new AudioContext();
+      const awake = context.resume();
       if (offset >= duration) offset = 0;
-      if (!sources.length) start();
+      start();
+      if (!buffers[take]) play.setAttribute('aria-busy', 'true');
+      await Promise.all([awake, load(take)]);
+      play.removeAttribute('aria-busy');
+      await load(1 - take);
     } catch {
-      controls.hidden = true;
-      fallback.hidden = false;
+      giveUp();
     }
   });
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    take = index;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+    path.setAttribute('d', shapes[index]);
+    if (playing) {
+      mix();
+      load(index).catch(giveUp);
+    }
+  }));
   seek.addEventListener('input', () => {
-    const playing = sources.length > 0;
+    const wasPlaying = playing;
     stop(seek.valueAsNumber);
-    if (playing && offset < duration) start();
+    if (wasPlaying && offset < duration) start();
   });
   window.addEventListener('pagehide', pause);
-  if (fallback.querySelector('audio:focus') || [...fallback.querySelectorAll('audio')].some(a => !a.paused)) return;
+  if (takes.some(audio => audio.matches(':focus') || !audio.paused)) return;
+  path.setAttribute('d', shapes[0]);
   draw();
   fallback.hidden = true;
   controls.hidden = false;
@@ -142,5 +161,5 @@ async function compare(figure) {
 
 for (const figure of document.querySelectorAll('.listen')) {
   // The native players remain usable without Web Audio or if a file fails to load.
-  if (window.AudioContext) compare(figure).catch(() => {});
+  if (window.AudioContext) compare(figure);
 }

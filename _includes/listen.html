@@ -1,8 +1,16 @@
+{%- comment -%}
+  Two takes of one passage on one clock. a, b: WAV files beside the essay's media.
+  take_a, take_b: their names, if not "First take" and "Revision".
+{%- endcomment -%}
+{%- assign take_a = include.take_a | default: 'First take' | escape -%}
+{%- assign take_b = include.take_b | default: 'Revision' | escape -%}
+{%- assign a = include.a | prepend: page.url -%}
+{%- assign b = include.b | prepend: page.url -%}
 <figure class="listen" aria-label="{{ include.title | escape }}, two takes">
   <figcaption><cite>{{ include.title | escape }}</cite> <span>{{ include.seconds }} seconds</span></figcaption>
   <div class="takes">
-    {{ include.first | default: 'First take' | escape }}<audio controls preload="none" aria-label="{{ include.first | default: 'First take' | escape }}" src="{{ include.a | prepend: page.url | relative_url }}"></audio>
-    {{ include.second | default: 'Revision' | escape }}<audio controls preload="none" aria-label="{{ include.second | default: 'Revision' | escape }}" src="{{ include.b | prepend: page.url | relative_url }}"></audio>
+    {{ take_a }}<audio controls preload="none" aria-label="{{ take_a }}" src="{{ a | relative_url }}" data-wave="{{ a | waveform }}"></audio>
+    {{ take_b }}<audio controls preload="none" aria-label="{{ take_b }}" src="{{ b | relative_url }}" data-wave="{{ b | waveform }}"></audio>
   </div>
   <div class="compare" hidden>
     <div class="transport">
@@ -11,13 +19,13 @@
       </button>
       <div class="wave">
         <svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
-        <input type="range" min="0" step="0.1" aria-label="Playback position">
+        <input type="range" min="0" max="{{ a | seconds }}" value="0" step="0.1" aria-label="Playback position">
       </div>
       <span class="elapsed">0:00</span>
     </div>
     <div class="switch" role="group" aria-label="Switch takes at the same position">
-      <button type="button" aria-pressed="true">{% unless include.first == 'Take A' %}<span>A</span> {% endunless %}{{ include.first | default: 'First take' | escape }}</button>
-      <button type="button" aria-pressed="false">{% unless include.second == 'Take B' %}<span>B</span> {% endunless %}{{ include.second | default: 'Revision' | escape }}</button>
+      <button type="button" aria-pressed="true">{% unless take_a == 'Take A' %}<span>A</span> {% endunless %}{{ take_a }}</button>
+      <button type="button" aria-pressed="false">{% unless take_b == 'Take B' %}<span>B</span> {% endunless %}{{ take_b }}</button>
     </div>
   </div>
 </figure>
