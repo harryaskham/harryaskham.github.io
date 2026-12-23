@@ -3,7 +3,8 @@
 
 Site roots are derived rather than registered:
 
-* Pages — every static/<slug>/index.html in this repository (except /all).
+* Pages — every static/<slug>/index.html in this repository, except /all and
+  the pages made for one person, which atlas.json lists under "personal".
   Title, description and favicon come from that file; no network is needed.
 * Repos — every harryaskham/* repository whose GitHub Pages site is served at
   exactly https://a.skh.am/<repo>/ (the user site at / is excluded by the rule).
@@ -109,7 +110,7 @@ def parse(html, base):
 
 def local_pages():
     pages = []
-    for site in sorted(p for p in STATIC.iterdir() if p.is_dir() and p.name != SELF):
+    for site in sorted(p for p in STATIC.iterdir() if p.is_dir() and p.name not in {SELF, *ATLAS['personal']}):
         index = site / "index.html"
         if not index.is_file():
             continue

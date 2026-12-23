@@ -1,4 +1,5 @@
 {
+  "personal": ["alex", "eddie", "xmas"],
   "destinations": {
     "paratenic/culture": ["culture.html", "Culture", "Agent conversations on desktop, phone, watch and web · AHP"],
     "agent-utils/ag": ["fleet.html", "ag", "Inspect the fleet of coding agents and their work"],

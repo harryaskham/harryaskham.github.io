@@ -28,19 +28,17 @@ twitter_username: harryaskham
 github_username: harryaskham
 linkedin_username: harryaskham
 bluesky_username: skh.am
-google_analytics: "G-E6LEXB5B8J"
 
 twitter:
   username: harryaskham
   card: summary_large_image
 
 # Build settings
-theme: minima
 plugins:
-  - jekyll-feed
+  - jekyll-seo-tag
 
 # Share by URL only. New articles live in _writing/<slug>.md, separate
-# from the retired _posts archive and Jekyll's default posts feed.
+# from the retired _posts archive. There is no feed.
 collections:
   writing:
     output: true

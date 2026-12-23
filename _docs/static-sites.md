@@ -143,7 +143,9 @@ links point at each site, including without JavaScript. Private repositories' pu
 sites are included without a GitHub source button. The root inventory is derived:
 
 - **Pages**: every `static/<slug>/index.html` except `all` itself; title, description
-  and favicon come from that file.
+  and favicon come from that file. A page made for one person (a birthday, a present
+  list) is left out: add its slug to `personal` in `_tools/atlas.json`. It keeps its
+  address.
 - **Repos**: every `harryaskham/*` repository whose GitHub Pages `html_url` is exactly
   `https://a.skh.am/<repo>/`. That rule excludes this user site (served at `/`) and
   any project with its own domain, so no blocklist is needed. Titles, descriptions,

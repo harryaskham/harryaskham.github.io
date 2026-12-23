@@ -17,7 +17,4 @@
     (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}catch(e){}})();
   </script>
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
-  {%- if jekyll.environment == 'production' and site.google_analytics and page.noindex != true -%}
-    {%- include google-analytics.html -%}
-  {%- endif -%}
 </head>
