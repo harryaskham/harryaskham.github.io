@@ -2,6 +2,11 @@
 title: The Fun Police
 date: 2026-12-20 13:00:00 +0000
 description: A missing mouth, two buttons marked Play and the railway in the kitchenette of my screen magnifier.
+image:
+  path: /posts/fun-police/card.png
+  width: 1200
+  height: 630
+  alt: A pixel-art office at night. A small train carries teacups past a wastebasket and a teapot, under a sign marked EXIT.
 ---
 
 At 10.04 on Saturday night a small railway opened in the kitchenette of my screen magnifier.

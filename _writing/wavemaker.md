@@ -2,6 +2,11 @@
 title: The seventeenth listen
 date: 2026-12-18
 description: I fed a coding agent’s music back to Astra 6.3 as audio, a few seconds at a time, and left it to change whatever it liked.
+image:
+  path: /posts/wavemaker/card.jpg
+  width: 1200
+  height: 630
+  alt: A film title, “A little stumble”, beside a large film reel.
 ---
 
 I’d been making music with coding agents for a while. They could write a synthesizer, render a few bars and measure how much energy there was in the bass. If I asked for a heavier sound, they could make an educated guess at what to change. I’d listen to find out whether it worked.
