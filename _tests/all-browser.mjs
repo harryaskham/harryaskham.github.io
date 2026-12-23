@@ -49,7 +49,8 @@ async function fits(p) {
 try {
   const p = await open(1400);
   const names = await p.locator('#sites li').evaluateAll(rows=>rows.map(r=>r.dataset.name));
-  assert(names.length>=42);
+  assert(names.length>=40);
+  for (const personal of ['alex','eddie','xmas']) assert(!names.includes(personal),personal);
   for (const [query,path] of Object.entries(cases)) {
     await p.fill('#q',query);
     const first = p.locator('#results .go').first();

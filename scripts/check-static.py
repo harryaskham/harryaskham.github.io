@@ -81,9 +81,11 @@ def check_unlisted_writing(built):
             route = page.parent.relative_to(built).as_posix()
             assert f'/{route}/"' in index, f"Missing archive link: {page}"
             check_link_picture(page, built)
-    for name in ("index.html", "404.html", "all/index.html", "feed.xml"):
+    for name in ("index.html", "404.html", "all/index.html"):
         assert "/posts/" not in (built / name).read_text(), f"Writing exposed by {name}"
-    assert "<entry>" not in (built / "feed.xml").read_text(), "Legacy posts are disabled"
+    assert not (built / "feed.xml").exists(), "Writing is shared by link; there is no feed"
+    for page in built.rglob("*.html"):
+        assert "googletagmanager" not in page.read_text(errors="replace"), f"No analytics on this site: {page}"
 
 
 def main():

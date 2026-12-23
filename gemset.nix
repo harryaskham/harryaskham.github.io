@@ -133,17 +133,6 @@
     };
     version = "4.0.1";
   };
-  jekyll-feed = {
-    dependencies = ["jekyll"];
-    groups = ["jekyll_plugins"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "1hzwmjrxi57x68i7jx5rxi8qlcbqcbg3di55wywrp53pr0bap6k8";
-      type = "gem";
-    };
-    version = "0.17.0";
-  };
   jekyll-sass-converter = {
     dependencies = ["sassc"];
     groups = ["default" "jekyll_plugins"];
@@ -157,7 +146,7 @@
   };
   jekyll-seo-tag = {
     dependencies = ["jekyll"];
-    groups = ["default"];
+    groups = ["jekyll_plugins"];
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
@@ -239,17 +228,6 @@
       type = "gem";
     };
     version = "0.3.6";
-  };
-  minima = {
-    dependencies = ["jekyll" "jekyll-feed" "jekyll-seo-tag"];
-    groups = ["default"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "0nm4ib1pz431ydrd2q0hzw10aykmsf74644992mz1864gcxlwhww";
-      type = "gem";
-    };
-    version = "2.5.2";
   };
   ostruct = {
     groups = ["default"];
