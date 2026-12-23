@@ -96,6 +96,7 @@
     &:hover { background: var(--accent-hover); }
     svg { width: 18px; fill: currentColor; }
     &[aria-label="Play"] path + path, &[aria-label="Pause"] path:first-child { display: none; }
+    &[aria-busy="true"] svg { animation: fetching 0.9s ease-in-out infinite alternate; }
   }
 
   .wave {
@@ -133,6 +134,8 @@
     }
   }
 }
+
+@keyframes fetching { to { opacity: 0.3; } }
 
 .relay {
   margin: 1.6em 0;

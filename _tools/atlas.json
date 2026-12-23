@@ -1,5 +1,9 @@
 {
   "personal": ["alex", "eddie", "xmas"],
+  "no_picture": ["io-mcp", "stack-archive"],
+  "sites": {
+    "stack-archive": {"title": "Stack archive (October 2026)", "url": "https://a.skh.am/stack-archive/legacy/"}
+  },
   "destinations": {
     "paratenic/culture": ["culture.html", "Culture", "Agent conversations on desktop, phone, watch and web · AHP"],
     "agent-utils/ag": ["fleet.html", "ag", "Inspect the fleet of coding agents and their work"],
@@ -67,13 +71,13 @@
       ]}
   ],
   "films": [
-    ["handoff", "The Handoff", "Stack", "12:24", "stack/handoff", "stack/v2/handoff.mp4"],
+    ["self-portrait", "Self-Portrait", "Stack", "8:14", "stack", "stack/v11/self-portrait.mp4"],
     ["harbour-tour", "A phone as a workspace", "Harbour", "2:13", "android-utils/harbour", "android-utils/about/harbour/media/harbour-tour.mp4"],
     ["overclock-hard", "Overclock", "Orbit Drums", "1:43", "android-utils/orbit-drums", "android-utils/about/orbit-drums/media/overclock-hard.mp4"],
     ["suplex", "One workspace, four clients", "Suplex", "1:12", "suplex", "suplex/media/suplex.mp4"],
     ["silt-hero", "The desktop, zoomed out", "Panopticon", "0:30", "panopticon", "panopticon/assets/silt-hero.mp4"],
     ["demo", "Answer an API call yourself", "meat", "0:41", "tools/meat", "tools/about/meat/media/demo.mp4"],
     ["harbour-stack", "Inside the stack", "Harbour", "2:38", "android-utils/harbour", "android-utils/about/harbour/media/harbour-stack.mp4"],
-    ["stack-2026", "From philosophy to fleet", "Stack", "10:56", "stack", "stack/media/stack-2026.mp4"]
+    ["full-stack", "Full Stack", "Stack", "7:08", "stack", "stack/v10/full-stack.mp4"]
   ]
 }

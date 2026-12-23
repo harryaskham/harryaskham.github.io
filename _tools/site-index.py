@@ -33,6 +33,7 @@ import datetime as dt
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -56,6 +57,11 @@ SOURCE = f"https://github.com/{OWNER}/{OWNER}.github.io/tree/main/static"
 # Declared sections follow Repos; keep the smaller local Pages collection at the end.
 GROUP_META = "a.skh.am:group"
 GROUPS = {"libraries": "Libraries"}
+# A site names its own films with <meta name="a.skh.am:films" content="films.json">: a list, newest
+# first, of {"title", "length", "film", "still"} with addresses relative to that file. /all shows
+# the first two in place of any that atlas.json lists for the site.
+FILMS_META = "a.skh.am:films"
+FILMS_EACH = 2
 
 
 # ── metadata ────────────────────────────────────────────────────────────────
@@ -66,6 +72,7 @@ class Meta(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.title, self.description, self.icons, self.group = "", "", [], ""
+        self.films, self.picture = "", ""
         self._in_title = self._seen_title = self._in_svg = False
 
     def handle_starttag(self, tag, attrs):
@@ -78,6 +85,10 @@ class Meta(HTMLParser):
             self.description = self.description or a.get("content", "")
         elif tag == "meta" and a.get("name", "").lower() == GROUP_META:
             self.group = self.group or re.sub(r"[^a-z0-9-]", "", a.get("content", "").lower())
+        elif tag == "meta" and a.get("name", "").lower() == FILMS_META:
+            self.films = self.films or a.get("content", "")
+        elif tag == "meta" and a.get("property", a.get("name", "")).lower() == "og:image":
+            self.picture = self.picture or a.get("content", "")
         elif tag == "link" and a.get("href"):
             rel = a.get("rel", "").lower().split()
             if "icon" in rel:
@@ -105,7 +116,8 @@ def parse(html, base):
     m = Meta()
     m.feed(html)
     icon = next((urljoin(base, i) for i in m.icons if not i.startswith("data:")), "")
-    return {"title": tidy(m.title), "description": tidy(m.description), "icon": icon, "group": m.group}
+    return {"title": tidy(m.title), "description": tidy(m.description), "icon": icon, "group": m.group,
+            "films": urljoin(base, m.films) if m.films else "", "picture": m.picture}
 
 
 def local_pages():
@@ -115,6 +127,7 @@ def local_pages():
         if not index.is_file():
             continue
         meta = parse(index.read_text(errors="replace"), f"{HOST}/{site.name}/")
+        meta.pop("films"), meta.pop("picture")
         pages.append({"name": site.name, **meta, "live": True, "source": f"{SOURCE}/{site.name}"})
     return pages
 
@@ -147,6 +160,22 @@ def fetch(url, tries=3, limit=512_000):
             pass
         time.sleep(2 * (attempt + 1))
     return False, ""
+
+
+def named_films(url, previous):
+    """Read a site's films.json. A broken or missing file keeps the last good list."""
+    if not url:
+        return []
+    live, text = fetch(url)
+    try:
+        films = [{"title": tidy(f["title"]), "length": tidy(f["length"]),
+                  "film": urljoin(url, f["film"]), "still": urljoin(url, f["still"])} for f in json.loads(text)[:FILMS_EACH]]
+        assert live and films and all(f["title"] and re.fullmatch(r"\d+(:\d\d){1,2}", f["length"])
+                                      and f["film"].startswith(HOST + "/") and f["still"].startswith(HOST + "/") for f in films)
+        return films
+    except (ValueError, KeyError, TypeError, AssertionError):
+        print(f"site-index: cannot use {url}; keeping the films already known", file=sys.stderr)
+        return previous
 
 
 HUBS = {'android-utils', 'apple-utils', 'tools'}
@@ -234,19 +263,33 @@ def discover(snapshot):
     return found, owner
 
 
+def report_pictures(missing, total):
+    """Say which sites' links arrive without a picture. A note in the run, never a failure."""
+    line = (f"Links without a picture (og:image with a full https address): {len(missing)} of {total} sites. "
+            + ", ".join(missing)) if missing else f"All {total} sites' links bring a picture."
+    print("site-index: " + line)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a") as out:
+            out.write(line + "\n")
+
+
 def refresh(snapshot):
     found, owner = discover(snapshot)
     old = {r["name"]: r for r in snapshot.get("repos", [])}
+    pictureless = []
 
     def describe(r):
         url = f"{HOST}/{r['name']}/"
         live, html = fetch(url, limit=5_000_000 if r["name"] == "playground" else 512_000)
         if not live and r["exact"] is None and r["name"] not in old:
             return None  # unverified public repo that isn't serving here (e.g. its own domain)
-        meta = parse(html, url) if live else {"title": "", "description": "", "icon": "", "group": ""}
+        meta = parse(html, url) if live else {"title": "", "description": "", "icon": "", "group": "", "films": "", "picture": ""}
         if meta["icon"] and not fetch(meta["icon"])[0]:
             meta["icon"] = ""
         prev = old.get(r["name"], {})
+        if live and not meta["picture"].startswith("https://") and r["name"] not in ATLAS["no_picture"]:
+            pictureless.append(r["name"])
+        films = named_films(meta["films"], prev.get("films", [])) if live else prev.get("films", [])
         return {
             "name": r["name"],
             "title": meta["title"] or prev.get("title") or r["name"],
@@ -255,11 +298,13 @@ def refresh(snapshot):
             "live": live,
             "source": f"https://github.com/{OWNER}/{r['name']}" if r.get('private', True) is False else "",
             **inside(r["name"], html if live else "", prev),
+            **({"films": films} if films else {}),
             **({"group": g} if (g := meta["group"] or (prev.get("group", "") if not live else "")) else {}),
         }
 
     with cf.ThreadPoolExecutor(8) as pool:
         repos = sorted((r for r in pool.map(describe, found) if r), key=lambda r: r["name"].lower())
+    report_pictures(sorted(pictureless), len(repos))
     same = repos == snapshot.get("repos")
     return {
         "refreshed": snapshot.get("refreshed") if same else dt.date.today().isoformat(),
@@ -285,7 +330,7 @@ def item(site):
     url = site.get('url', f'{HOST}/{name}/')
     description = site['description'] or site['title']
     title = site['title'] if 'label' in site else re.split(r' [·—] ', site['title'], maxsplit=1)[-1] or description
-    if title.lower() == name.lower():
+    if title.lower() in (name.lower(), HOST.removeprefix('https://')):
         title = re.sub(r'^[^:]{1,18}: ', '', description)
     icon = (f'<img src="{escape(site["icon"])}" alt="" width="18" height="18" loading="lazy" decoding="async">'
             if site.get('icon') else '')
@@ -308,7 +353,8 @@ def group(key, label, sites):
 
 
 def render(snapshot):
-    sites = local_pages() + snapshot.get('repos', [])
+    # atlas.json can correct what a site says about itself, e.g. a front page that only redirects.
+    sites = [{**s, **ATLAS['sites'].get(s['name'], {})} for s in local_pages() + snapshot.get('repos', [])]
     roots = {s['name']: s for s in sites}
     groups = {'repos': [], **{k: [] for k in GROUPS}, 'pages': []}
     for s in sites:
@@ -359,12 +405,23 @@ def render(snapshot):
         </div>
         <ol class="stops">{steps}</ol>
       </article>''')
-    films = []
+    # A site's own list takes the place of the entries kept here for it.
+    shelf, named = [], {s['name']: s for s in sites if s.get('films')}
+    def own(site):
+        subject = re.split(r' [·—] ', site['title'], maxsplit=1)[0]
+        return [(f['still'], f['title'], subject, f['length'], site['name'], f['film']) for f in site['films']]
     for still, title, subject, length, route, media in ATLAS['films']:
-        if route not in urls:
-            continue
-        films.append(f'''<a class="film" href="{HOST}/{media}" data-project="{route}">
-        <span class="frame"><img src="stills/{still}.webp" alt="" width="520" height="292" loading="lazy">
+        site = route.split('/')[0]
+        if site in named:
+            shelf += own(named.pop(site))
+        elif route in urls and not (site in roots and roots[site].get('films')):
+            shelf.append((f'stills/{still}.webp', title, subject, length, route, f'{HOST}/{media}'))
+    for site in named.values():
+        shelf += own(site)
+    films = []
+    for still, title, subject, length, route, media in shelf:
+        films.append(f'''<a class="film" href="{escape(media)}" data-project="{escape(route)}">
+        <span class="frame"><img src="{escape(still)}" alt="" width="520" height="292" loading="lazy">
           <svg aria-hidden="true"><use href="#i-play"/></svg><span class="duration">{length}</span></span>
         <small>{escape(subject)}</small><b>{escape(title)}</b></a>''')
 

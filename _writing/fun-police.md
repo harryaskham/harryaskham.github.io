@@ -13,7 +13,7 @@ At 10.04 on Saturday night a small railway opened in the kitchenette of my scree
 
 I’ll come back to that.
 
-I have a collection of 688 little browser experiments called Playground. One of them, *Fugue*, makes music out of the work my coding agents are doing. Reading a file plays the kalimba. Editing it plays the marimba. An error comes in on the cello. You can watch the notes go round a wheel.
+I have a collection of 688 little browser experiments called [Playground](https://a.skh.am/playground/). One of them, [*Fugue*](https://a.skh.am/playground/fugue/), makes music out of the work my coding agents are doing. Reading a file plays the kalimba. Editing it plays the marimba. An error comes in on the cello. You can watch the notes go round a wheel.
 
 I’d asked the agents to take their time over each instrument and do something really good with it before promoting it to version three. When I went to see how they were getting on I couldn’t find the wheel.
 
@@ -27,7 +27,7 @@ This is a particularly odd way for GPT-6.3-Astra to go wrong. It can work out ho
 
 ## The missing mouth
 
-*VoxFace* is a synthesiser you play by opening your mouth. Version three had four beautiful singing masks. It still asked for the camera. The new code measured a silhouette in a rectangle. A comment suggested that a hole in a piece of paper would do just as well.
+[*VoxFace*](https://a.skh.am/playground/voxface/) is a synthesiser you play by opening your mouth. Version three had four beautiful singing masks. It still asked for the camera. The new code measured a silhouette in a rectangle. A comment suggested that a hole in a piece of paper would do just as well.
 
 You could still play it with your mouth, provided you lined up the rectangle yourself and your mouth was the most interesting dark patch in it. The old tracker, which could find your face, was sitting in a file called `vision-voxface.js` that the new instrument didn’t import.
 
@@ -37,13 +37,13 @@ The first police report came back with 43 screenshots. I went looking for finger
 
 {% include play-census.html %}
 
-Between Wednesday night and Saturday afternoon the number of `qa-*.cjs` test scripts had gone from 75 to 529. I could barely find Play. On **143 pages** a button called `playTab` and a button called `play` both said *Play*. In *Vorticity* you could press Play to get to Play.
+Between Wednesday night and Saturday afternoon the number of `qa-*.cjs` test scripts had gone from 75 to 529. I could barely find Play. On **143 pages** a button called `playTab` and a button called `play` both said *Play*. In [*Vorticity*](https://a.skh.am/playground/fluid/) you could press Play to get to Play.
 
 The agents were already making repairs while the police were taking photographs. The wheel was back at 17:22. At 17:40 the agents brought Play out of hidden panels in 98 apps. They reconnected the mouth tracker at 23:00. The slide rule slides again.
 
 ## The return duct
 
-I asked the Fun Police to take a quick look at Panopticon. It’s a Mac app for zooming out of my desktop, inspecting things and winding time backwards. Zoom far enough out and you find yourself in a night office.
+I asked the Fun Police to take a quick look at [Panopticon](https://a.skh.am/panopticon/). It’s a Mac app for zooming out of my desktop, inspecting things and winding time backwards. Zoom far enough out and you find yourself in a night office.
 
 I should put on record that I’d specifically asked Astra to add new layers of reality on every pass. I’d also asked it to exercise taste.
 
