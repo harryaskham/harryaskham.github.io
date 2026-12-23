@@ -408,7 +408,8 @@ def render(snapshot):
     # A site's own list takes the place of the entries kept here for it.
     shelf, named = [], {s['name']: s for s in sites if s.get('films')}
     def own(site):
-        subject = re.split(r' [·—] ', site['title'], maxsplit=1)[0]
+        subject = next((film[2] for film in ATLAS['films'] if film[4] == site['name']),
+                       re.split(r' [·—] ', site['title'], maxsplit=1)[0])
         return [(f['still'], f['title'], subject, f['length'], site['name'], f['film']) for f in site['films']]
     for still, title, subject, length, route, media in ATLAS['films']:
         site = route.split('/')[0]
