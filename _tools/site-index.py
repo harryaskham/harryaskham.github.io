@@ -50,6 +50,7 @@ STATIC = REPO / "static"
 OUT = STATIC / "all" / "index.html"
 SNAPSHOT = Path(__file__).with_suffix(".json")
 OWNER = "harryaskham"
+UNLISTED = "unlisted"
 HOST = "https://a.skh.am"
 SELF = "all"
 SOURCE = f"https://github.com/{OWNER}/{OWNER}.github.io/tree/main/static"
@@ -243,8 +244,9 @@ def discover(snapshot):
         me = ""
     owner = me.lower() == OWNER.lower()
     listing = f"user/repos?per_page=100&affiliation=owner&visibility=all" if owner else f"users/{OWNER}/repos?per_page=100&type=owner"
-    repos = [json.loads(line) for line in gh("--paginate", listing, "--jq", ".[] | select(.has_pages) | {name, description, private}").splitlines() if line]
-    repos = [r for r in repos if not r["name"].lower().endswith(".github.io")]
+    repos = [json.loads(line) for line in gh("--paginate", listing, "--jq", ".[] | select(.has_pages) | {name, description, private, topics}").splitlines() if line]
+    # A site whose repo has the GitHub topic "unlisted" stays out of /all, the snapshot and the log.
+    repos = [r for r in repos if not r["name"].lower().endswith(".github.io") and UNLISTED not in (r.pop("topics", None) or [])]
 
     def exact(r):
         try:
