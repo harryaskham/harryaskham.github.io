@@ -7,11 +7,23 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>a.skh.am/all</title>
+<script>
+// Before the first paint, so a dark page never starts light. app.js keeps it from here.
+(e=>{let t;try{t=localStorage.getItem('all.theme')}catch{}
+e.dataset.theme=(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'dark':'light'})(document.documentElement)
+</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app.js" as="script">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+// The layout app.js will settle on, so the plain directory shows only without scripts.
+(c=>{c.add('js');const h=location.hash;
+if(/^#(\/|visit\/)./.test(h))c.add('viewing');if(h==='#search')c.add('directory');
+try{if(localStorage.getItem('all.rail.hidden'))c.add('norail')}catch{}})(document.body.classList)
+</script>
 $icons
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -84,6 +96,6 @@ $icons
   <footer><a id="project"></a><a id="file" target="_blank" rel="noopener">Open video ↗</a></footer>
 </dialog>
 <script id="catalogue" type="application/json">$lab</script>
-<script src="app.js"></script>
+<script src="app.js" onerror="document.body.className=''"></script>
 </body>
 </html>
