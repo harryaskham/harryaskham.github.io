@@ -362,7 +362,7 @@
       requestAnimationFrame(() => { q.focus(); q.select(); });
     } else if (e.key === '[' && !narrow.matches) toggleRail();
   });
-  body.classList.add('js');
+  body.classList.add('js'); // set in the page too; a cached older page has only this
   filter();
   select();
   if (!current && !narrow.matches && !('ontouchstart' in window)) q.focus({preventScroll:true});

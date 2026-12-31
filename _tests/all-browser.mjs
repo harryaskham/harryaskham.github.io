@@ -148,10 +148,42 @@ try {
   await deep.goto(url+'#/tools/chirp');
   await selected(deep,cases.Chirp);
   await deep.close();
+  // The frame painted before app.js arrives already has the theme and the layout.
+  for (const [width,hash,scheme,saved,dark] of [
+    [390,'','dark',null,true],[1280,'','dark',null,true],[1280,'','light','dark',true],[390,'','dark','light',false],
+    [390,'#/suplex','dark',null,true],[1280,'#search','light',null,false],
+  ]) {
+    const early = await browser.newPage({viewport:{width,height:844},colorScheme:scheme});
+    if (saved) await early.addInitScript(t=>localStorage.setItem('all.theme',t),saved);
+    let release;
+    const held = new Promise(r=>{ release = r; });
+    await early.route('**/*',async r=>{
+      if (!r.request().url().startsWith(url)) return r.abort();
+      if (r.request().url().endsWith('/app.js')) await held;
+      return r.continue();
+    });
+    await early.goto(url+hash,{waitUntil:'commit'});
+    await early.waitForSelector('#catalogue',{state:'attached'});
+    const look = () => early.evaluate(()=>({
+      paper:getComputedStyle(document.body).backgroundColor, classes:[...document.body.classList].filter(c=>c!=='loading').sort().join(' '),
+      list:!!document.querySelector('#lists').offsetHeight, journeys:[...document.querySelectorAll('.journey')].filter(e=>e.offsetHeight).length,
+    }));
+    const first = await look();
+    assert.equal(first.paper,dark?'rgb(24, 33, 36)':'rgb(250, 249, 244)');
+    release();
+    await early.waitForFunction(()=>document.querySelector('[data-chapter][aria-current=true]'));
+    assert.deepEqual(first,await look(),`${width} ${hash} ${scheme} ${saved}`);
+    await early.close();
+  }
+  const broken = await browser.newPage({viewport:{width:390,height:844}});
+  await broken.route('**/*',r=>!r.request().url().startsWith(url)||r.request().url().endsWith('/app.js')?r.abort():r.continue());
+  await broken.goto(url);
+  assert(await broken.locator('#sites .go').first().isVisible(),'the plain directory is there when app.js cannot load');
+  await broken.close();
   const bare = await open(390,'',{javaScriptEnabled:false});
   assert.equal(await bare.locator('#sites .go:visible').count(),names.length);
   assert(await bare.isVisible('[data-name="tools/chirp"] .go'));
   await bare.close();
   assert.deepEqual(errors,[]);
-  console.log('Phone taps, touch keyboard, Back, original and nested hashes, no-JS links, noindex passed');
+  console.log('Phone taps, touch keyboard, Back, original and nested hashes, no-JS links, first paint, noindex passed');
 } finally {await browser.close();}

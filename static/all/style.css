@@ -141,6 +141,8 @@ h1 { font-size: clamp(39px,5.6cqw,70px); }
 .stops span { display: block; margin-top: 3px; color: var(--muted); font-size: clamp(12px,1.34cqw,15px); }
 .stops a:hover b, .film:hover b { color: var(--accent); }
 body:not(.js) .journey { margin-bottom: 42px; }
+/* One journey at a time, also before app.js has chosen it. */
+.js .journey:not([hidden]) ~ .journey { display: none; }
 
 /* Projection room: no media download until the user chooses a film. */
 .section-head { display: flex; align-items: center; gap: 13px; padding: 32px 0 18px; }
