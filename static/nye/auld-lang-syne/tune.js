@@ -21,6 +21,27 @@ const CHORDS = [
   { 1: "G", 5: "D" }, { 1: "G", 5: "C" }, { 1: "G", 5: "D" }, { 1: "C", 3: "D", 5: "G" },
   { 1: "G", 5: "D" }, { 1: "G", 5: "C" }, { 1: "G", 5: "D" }, { 1: "C", 3: "D", 5: "G" },
 ];
+// The simpler versions. Two notes: G and A alone, one every two beats, and they fit under the tune. Easy: the tune without its quick notes.
+const LEVELS = ["Two notes", "Easy", "All notes"], join = words => words.filter(Boolean).reduce((all, w) => all.endsWith("-") ? all.slice(0, -1) + w : `${all} ${w}`);
+function easy(line) {
+  const out = [];
+  for (const [word, n, beats] of line) if (beats < 1) { const o = out[out.length - 1]; o[0] = join([o[0], word]); o[2] += beats; } else out.push([word, n, beats]);
+  return out;
+}
+function two(line, chords) {
+  const out = [[line[0][0], null, 1]];
+  let beat = 0, chord;
+  for (const [word, , beats] of line) {
+    if (beat >= 1) {
+      chord = chords[beat] || chord;
+      const o = out[out.length - 1], fresh = out.length === 1 || o[2] >= 2;
+      if (fresh) out.push([word, chord === "D" ? A : G, beats]); else { o[0] = join([o[0], word]); o[2] += beats; }
+    }
+    beat += beats;
+  }
+  return out;
+}
+const PARTS = [LINES.map((l, i) => two(l, CHORDS[i])), LINES.map(easy), LINES];
 const BASS = { G: 55, C: 48, D: 50 };
 const SPEEDS = [["Slow", 56], ["Medium", 76], ["As sung", 98]];
 
@@ -28,6 +49,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const hue = n => `var(--${NOTES[n].hue})`, tone = n => NOTES[n].hue === "two" ? "#2a1c12" : "#fff";
 const small = () => matchMedia("(max-width: 760px)").matches;
 const dotted = (text, hi) => hi ? `<span class="dot">${text}</span>` : text;
+
+let tab = "together", line = 0, speed = 0, whole = false, playing = null, simple = Number(localStorage.getItem("auld-level") ?? 0);
+const grade = () => ["drums", "sing"].includes(tab) ? 2 : simple, inUse = () => grade() ? [0, 1, 2, 3, 4, 5, 6] : [G, A];
 
 // ---------------------------------------------------------------- Drawings
 const DEFS = `<defs>
@@ -72,8 +96,8 @@ function piano() {
   if (small()) return svg(800, 330, keys(60, 76, { w: 80 }));
   const w = 84, all = 17 * w + 60;
   return svg(all, 452, `<rect width="${all}" height="92" rx="14" fill="url(#wood)"/><rect y="60" width="${all}" height="386" rx="10" fill="#5a3015"/>
-    <text x="${30 + 2.5 * w}" y="58" font-size="36" text-anchor="middle" fill="#f3e7cd">left hand</text><text x="${30 + 12.5 * w}" y="58" font-size="36" text-anchor="middle" fill="#f3e7cd">right hand: the tune</text>
-    ${keys(48, 76, { left: [["C", 48], ["D", 50], ["G", 55]], x: 30, y: 84, w, h: 348 })}`);
+    <text x="${30 + 2.5 * w}" y="58" font-size="36" text-anchor="middle" fill="#f3e7cd">${grade() ? "left hand" : ""}</text><text x="${30 + 12.5 * w}" y="58" font-size="36" text-anchor="middle" fill="#f3e7cd">${grade() ? "right hand: the tune" : ""}</text>
+    ${keys(48, 76, { left: grade() ? [["C", 48], ["D", 50], ["G", 55]] : [], x: 30, y: 84, w, h: 348 })}`);
 }
 // A melodion in G: the button, counted from the chin, and whether one pushes (or pulls). An octave above the others, where the
 // row has every note. A one-row in G and the G row of a D/G are the same here: https://forum.melodeon.net/index.php?page=keyboard_1_row
@@ -84,10 +108,10 @@ function melodion() {
   const w = 104, x0 = small() ? 30 : 470, X = b => x0 + (b - .5) * w, y = 226;
   let out = `<rect x="${x0 - 24}" y="140" width="${10 * w + 48}" height="172" rx="24" fill="url(#wood)"/><rect x="${x0 - 12}" y="152" width="${10 * w + 24}" height="148" rx="16" fill="none" stroke="#e7c67c" stroke-width="3"/>`;
   for (let b = 1; b <= 10; b++) {
-    const used = BUTTONS.some(o => o[0] === b);
+    const used = inUse().some(n => BUTTONS[n][0] === b);
     out += `<g opacity="${used ? 1 : .42}"><circle cx="${X(b)}" cy="${y + 4}" r="37" fill="#0005"/><circle cx="${X(b)}" cy="${y}" r="37" fill="url(#ivory)" stroke="#e7c67c" stroke-width="5"/><text x="${X(b)}" y="${y + 15}" font-size="42" text-anchor="middle" fill="#2a1c12">${b}</text></g>`;
   }
-  BUTTONS.forEach(([b, push], n) => out += `<path d="M${X(b) - 5} ${push ? 100 : 268}h10v${push ? 84 : 84}h-10z" fill="${hue(n)}"/>` + spot(n, X(b), push ? 60 : 392, 46));
+  BUTTONS.forEach(([b, push], n) => out += `<g class="n" data-n="${n}"><path d="M${X(b) - 5} ${push ? 100 : 268}h10v84h-10z" fill="${hue(n)}"/></g>` + spot(n, X(b), push ? 60 : 392, 46));
   const say = (push, y) => `<svg x="${X(1) - 36}" y="${y - 40}" width="88" height="48" viewBox="0 0 44 24" color="#f3e7cd">${squeeze(push)}</svg><text x="${X(1) + 72}" y="${y}" font-size="54" fill="#f3e7cd">${push ? "push" : "pull"}</text>`;
   out += say(1, 78) + say(0, 410);
   if (small()) return svg(1100, 450, out);
@@ -135,7 +159,7 @@ function mandolin() {
   STRINGS.forEach((s, i) => { const t = 6 - i; out += `<rect x="${x0 - 14}" y="${y(i) - 9 - t / 2}" width="${7 * w + 34}" height="${t}" fill="#dfe3dc"/><rect x="${x0 - 14}" y="${y(i) + 9 - t / 2}" width="${7 * w + 34}" height="${t}" fill="#dfe3dc"/><text x="80" y="${y(i) + 15}" font-size="46" text-anchor="middle" fill="#f3e7cd">${s}</text>`; });
   out += `<text x="${X(0)}" y="${top + 3 * gap + 96}" font-size="34" text-anchor="middle" fill="#f3e7cd">open</text>`;
   FRETS.forEach(([s, f], n) => out += spot(n, X(f), y(s), 36));
-  if (small()) return svg(1240, 440, out);
+  if (small() || !grade()) return svg(1240, 440, out);
   const box = (name, frets, at) => `<g transform="translate(${at} 74)"><text x="60" y="-22" font-size="46" text-anchor="middle" fill="#e7c67c">${name}</text><rect x="0" y="0" width="120" height="9" fill="#f3e7cd"/>
     ${[0, 1, 2, 3].map(s => `<path d="M${s * 40} 0V245" stroke="#f3e7cd" stroke-width="3"/>`).join("")}${[1, 2, 3, 4, 5].map(f => `<path d="M0 ${f * 49}H120" stroke="#f3e7cd88" stroke-width="2.5"/>`).join("")}
     ${frets.map((f, s) => f ? `<circle cx="${s * 40}" cy="${f * 49 - 22}" r="17" fill="#e7c67c"/>` : `<circle cx="${s * 40}" cy="270" r="9" fill="none" stroke="#f3e7cd" stroke-width="3"/>`).join("")}</g>`;
@@ -148,12 +172,12 @@ function harmonica() {
   const w = 96, x0 = 70, X = h => x0 + (h - .5) * w;
   let out = `<rect x="10" y="126" width="${12 * w + 140}" height="200" rx="52" fill="url(#steelh)"/><rect x="${12 * w + 142}" y="196" width="60" height="54" rx="14" fill="url(#steelh)"/><rect x="${x0 - 16}" y="182" width="${12 * w + 32}" height="88" rx="20" fill="#1b1512"/>`;
   for (let h = 1; h <= 12; h++) {
-    const used = HOLES.some(o => o[0] === h);
+    const used = inUse().some(n => HOLES[n][0] === h);
     out += `<rect x="${X(h) - 34}" y="196" width="68" height="60" rx="12" fill="${used ? "#f6ead0" : "#4b443c"}"/><text x="${X(h)}" y="241" font-size="44" text-anchor="middle" fill="${used ? "#2a1c12" : "#a79e8d"}">${h}</text>`;
   }
   HOLES.forEach(([h, blow], n) => {
     const y = blow ? 48 : 404, tip = blow ? 104 : 348, up = blow ? 1 : -1;
-    out += `<path d="M${X(h)} ${tip}l30 ${34 * up}h-17v${26 * up}h-26v${-26 * up}h-17z" fill="${hue(n)}"/>` + spot(n, X(h), y, 46);
+    out += `<g class="n" data-n="${n}"><path d="M${X(h)} ${tip}l30 ${34 * up}h-17v${26 * up}h-26v${-26 * up}h-17z" fill="${hue(n)}"/></g>` + spot(n, X(h), y, 46);
   });
   const arrow = (up, x, y) => `<svg x="${x}" y="${y}" width="40" height="48" viewBox="0 0 20 24"><path d="${up ? "M10 1L19 12H13V23H7V12H1Z" : "M10 23L19 12H13V1H7V12H1Z"}" fill="#f3e7cd"/></svg>`;
   out += `${arrow(true, X(8) - 40, 26)}<text x="${X(8) + 20}" y="68" font-size="54" fill="#f3e7cd">blow</text>${arrow(false, X(8) - 40, 382)}<text x="${X(8) + 20}" y="424" font-size="54" fill="#f3e7cd">breathe in</text>`;
@@ -172,6 +196,7 @@ function ocarina1(n, plain) {
 }
 function ocarina() {
   const cell = (n, x, y, k) => `<g class="n" data-n="${n}" transform="translate(${x} ${y}) scale(${k})"><circle class="glow" cx="170" cy="100" r="230" fill="url(#lamp)"/><g class="spot">${ocarina1(n)}</g></g>${spot(n, x + 300 * k, y + 34 * k, 34 * k)}`;
+  if (!grade()) return small() ? svg(760, 330, cell(G, 10, 40, 1.02) + cell(A, 395, 40, 1.02)) : svg(1660, 520, cell(G, 90, 30, 2.05) + cell(A, 880, 30, 2.05));
   if (small()) return svg(760, 1020, NOTES.map((_, n) => cell(n, (n % 2) * 385 + 10, Math.floor(n / 2) * 256 + 6, 1.02)).join("") + `<g fill="#f3e7cd" font-size="27"><text x="410" y="860">Round and full:</text><text x="410" y="892">cover it.</text><text x="410" y="940">Far left: left thumb.</text><text x="410" y="972">Below: right thumb.</text></g>`);
   const at = [[0, 0], [1, 0], [2, 0], [3, 0], [.5, 1], [1.5, 1], [2.5, 1]];
   return svg(1660, 520, at.map(([x, y], n) => cell(n, x * 420 + 20, y * 268 + 6, 1.12)).join(""));
@@ -199,21 +224,21 @@ function drums() {
 const plain = n => NOTES[n].name;
 const TABS = {
   together: { name: "Together", voice: "piano", draw() {
-    const row = (name, f) => `<span>${name}</span>` + NOTES.map((o, n) => `<button class="cell ${o.hi ? "hi" : ""}" data-n="${n}" style="--c:${hue(n)};--t:${tone(n)}">${f(n)}</button>`).join("");
-    return `<div class="chart">${row("Piano · Marimba", n => dotted(NOTES[n].name, NOTES[n].hi))}
+    const row = (name, f) => `<span>${name}</span>` + inUse().map(n => `<button class="cell ${NOTES[n].hi ? "hi" : ""}" data-n="${n}" style="--c:${hue(n)};--t:${tone(n)}">${f(n)}</button>`).join("");
+    return `<div class="chart" style="--n:${inUse().length}">${row("Piano · Marimba", n => dotted(NOTES[n].name, NOTES[n].hi))}
       ${row("Melodion", n => `<span class="way">${BUTTONS[n][0]}${pushed(BUTTONS[n][1])}</span>`)}
       ${row("Kalimba", n => dotted([2, 3, 5, 6, 7, 2, 3][n], NOTES[n].hi))}
       ${row("Mandolin", n => `<span>${STRINGS[FRETS[n][0]]} <small>${FRETS[n][1] || "open"}</small></span>`)}
       ${row("Harmonica", n => `<span class="way">${HOLES[n][0]}${way(HOLES[n][1])}</span>`)}
       ${row("Ocarina", n => `<svg viewBox="4 -2 326 216">${ocarina1(n, true)}</svg>`)}</div>`;
-  }, tips: ["Same colour, <b>same note</b>", "Long shape, <b>long note</b>", "Everything is in <b>G</b>"] },
-  piano: { name: "Piano", voice: "piano", draw: piano, tips: ["Right thumb on <b>G</b>, little finger on the high <b>D</b>", "Left hand: <b>one note</b>, the letter over the tune"] },
-  melodion: { name: "Melodion", voice: "box", draw: melodion, label: n => `<span class="way">${BUTTONS[n][0]}${pushed(BUTTONS[n][1])}</span>`, tips: ["Count the buttons from your <b>chin</b>", "Two rows? The <b>G row</b>", "Tune first, <b>left hand later</b>"] },
-  marimba: { name: "Marimba", voice: "wood", draw: marimba, tips: ["Two mallets, <b>taking turns</b>", "Hit the <b>middle</b> of the bar", "Long note: <b>many quick little hits</b>"] },
-  kalimba: { name: "Kalimba", voice: "tine", draw: kalimba, label: n => [2, 3, 5, 6, 7, 2, 3][n], tips: [`Left thumb: <b>2 6 <span class="dot">3</span></b>`, `Right thumb: <b>3 5 7 <span class="dot">2</span></b>`, "Slide the nail <b>down and off</b>"] },
-  mandolin: { name: "Mandolin", voice: "pluck", draw: mandolin, label: n => `${STRINGS[FRETS[n][0]]}${FRETS[n][1]}`, tips: ["Fret 2: <b>first finger</b>", "Fret 5: <b>ring finger</b>", "<b>D2</b>: D string, fret 2. <b>D0</b>: open"] },
-  harmonica: { name: "Harmonica", voice: "reed", draw: harmonica, label: n => `<span class="way">${HOLES[n][0]}${way(HOLES[n][1])}</span>`, tips: ["Leave the <b>button</b> alone", "Only holes <b>1 to 6</b>", "Lips round <b>one hole</b>, as if to whistle"] },
-  ocarina: { name: "Ocarina", voice: "flute", draw: ocarina, tips: ["Coloured: <b>covered</b>. White: <b>open</b>", "Far left: <b>left thumb</b>. Below: <b>right thumb</b>", "Blow low notes softly"] },
+  }, first: ["Only <b>G</b> and <b>A</b>", "Play on every <b>second beat</b>", "It fits under the <b>whole song</b>"], tips: ["Same colour, <b>same note</b>", "Long shape, <b>long note</b>", "Everything is in <b>G</b>"] },
+  piano: { name: "Piano", voice: "piano", draw: piano, first: ["<b>Two keys</b>, two fingers", "Hold each one until the <b>next</b>"], tips: ["Right thumb on <b>G</b>, little finger on the high <b>D</b>", "Left hand: <b>one note</b>, the letter over the tune"] },
+  melodion: { name: "Melodion", voice: "box", draw: melodion, label: n => `<span class="way">${BUTTONS[n][0]}${pushed(BUTTONS[n][1])}</span>`, first: ["<b>6 push</b>, <b>7 pull</b>", "Count the buttons from your <b>chin</b>", "Two rows? The <b>G row</b>"], tips: ["Count the buttons from your <b>chin</b>", "Two rows? The <b>G row</b>", "Tune first, <b>left hand later</b>"] },
+  marimba: { name: "Marimba", voice: "wood", draw: marimba, first: ["<b>One mallet each</b>", "Hit the <b>middle</b> of the bar"], tips: ["Two mallets, <b>taking turns</b>", "Hit the <b>middle</b> of the bar", "Long note: <b>many quick little hits</b>"] },
+  kalimba: { name: "Kalimba", voice: "tine", draw: kalimba, label: n => [2, 3, 5, 6, 7, 2, 3][n], first: ["Right thumb: <b>5</b>", "Left thumb: <b>6</b>", "Slide the nail <b>down and off</b>"], tips: [`Left thumb: <b>2 6 <span class="dot">3</span></b>`, `Right thumb: <b>3 5 7 <span class="dot">2</span></b>`, "Slide the nail <b>down and off</b>"] },
+  mandolin: { name: "Mandolin", voice: "pluck", draw: mandolin, label: n => `${STRINGS[FRETS[n][0]]}${FRETS[n][1]}`, first: ["G: ring finger on <b>D string, fret 5</b>", "A: <b>no finger</b>, just the A string"], tips: ["Fret 2: <b>first finger</b>", "Fret 5: <b>ring finger</b>", "<b>D2</b>: D string, fret 2. <b>D0</b>: open"] },
+  harmonica: { name: "Harmonica", voice: "reed", draw: harmonica, label: n => `<span class="way">${HOLES[n][0]}${way(HOLES[n][1])}</span>`, first: ["Stay on <b>hole 3</b>", "Out is <b>G</b>, in is <b>A</b>", "Leave the <b>button</b> alone"], tips: ["Leave the <b>button</b> alone", "Only holes <b>1 to 6</b>", "Lips round <b>one hole</b>, as if to whistle"] },
+  ocarina: { name: "Ocarina", voice: "flute", draw: ocarina, first: ["From G to A: <b>lift one finger</b>", "Coloured: <b>covered</b>. White: <b>open</b>", "Far left: <b>left thumb</b>. Below: <b>right thumb</b>"], tips: ["Coloured: <b>covered</b>. White: <b>open</b>", "Far left: <b>left thumb</b>. Below: <b>right thumb</b>", "Blow low notes softly"] },
   drums: { name: "Drums", voice: "piano", draw: drums, tips: ["Count <b>1 2 3</b>, and “Should” is <b>4</b>", "No drums? <b>Foot, clap, and tap the table</b>", "Crash on <b>“For AULD”</b>"] },
   sing: { name: "Sing", voice: "piano", draw: () => `<div class="words"><p><em>First</em>Should auld acquaintance be forgot,
     and never brought to mind?
@@ -228,29 +253,30 @@ const TABS = {
 };
 
 // ---------------------------------------------------------------- What is on
-let tab = "together", line = 0, speed = 0, whole = false, playing = null;
-
 function paintScore() {
   const label = TABS[tab].label || plain;
   let beat = 0;
-  $("#notes").style.gridTemplateColumns = LINES[line].map(n => small() ? `minmax(0,${.9 + n[2] * .35}fr)` : `minmax(0,${n[2] * .85 + .15}fr)`).join(" ");
-  $("#notes").innerHTML = LINES[line].map(([word, n, beats], i) => {
-    const chord = CHORDS[line][beat]; beat += beats;
+  $("#notes").style.gridTemplateColumns = PARTS[grade()][line].map(n => small() ? `minmax(0,${.9 + n[2] * .35}fr)` : `minmax(0,${n[2] * .85 + .15}fr)`).join(" ");
+  $("#notes").innerHTML = PARTS[grade()][line].map(([word, n, beats], i) => {
+    if (n === null) { beat += beats; return `<div class="note rest"><span class="word">${word}</span></div>`; }
+    const chord = grade() && CHORDS[line][beat]; beat += beats;
     return `<button class="note ${NOTES[n].hi ? "hi" : ""} ${beats < 1 ? "short" : ""}" data-n="${n}" data-i="${i}" aria-label="${word} ${NOTES[n].name}" style="--c:${hue(n)};--t:${tone(n)};--h:${n}">
       ${chord ? `<span class="chord">${chord}</span>` : ""}<span class="pill">${dotted(label(n), NOTES[n].hi && !["mandolin", "harmonica", "melodion"].includes(tab))}</span><span class="word">${word}</span></button>`;
   }).join("");
   $$("#lines button").forEach((b, i) => i === line ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
 }
 function paintControls() {
+  $("#levels").hidden = ["drums", "sing"].includes(tab);
+  $$("#levels button").forEach((b, i) => i === simple ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
   $("#speed").textContent = SPEEDS[speed][0];
-  $("#loop").textContent = whole ? "Whole song" : "This line, again and again";
-  if (small()) $("#loop").textContent = whole ? "Whole song" : "This line";
+  $("#loop").textContent = whole ? "Whole song" : "This line";
   $("#go").innerHTML = playing ? `<svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3" fill="currentColor"/></svg>Stop` : `<svg viewBox="0 0 20 20"><path d="M2 0L20 10L2 20Z" fill="currentColor"/></svg>Play`;
 }
 function paint() {
   $$("#tabs button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const t = TABS[tab];
-  $("#stage").innerHTML = `<div class="pic">${t.draw()}</div><ul class="tips">${t.tips.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  $("#stage").innerHTML = `<div class="pic">${t.draw()}</div><ul class="tips">${(grade() ? t.tips : t.first).map(t => `<li>${t}</li>`).join("")}</ul>`;
+  $$("#stage .pic g.n").forEach(g => g.classList.toggle("away", !inUse().includes(Number(g.dataset.n))));
   paintScore(); paintControls();
 }
 function show(name) {
@@ -327,12 +353,14 @@ function play() {
     while (playing && playing.next < ctx.currentTime + .4) {
       const at = playing.next, l = playing.line, voice = TABS[tab].voice;
       let b = 0;
-      LINES[l].forEach(([, n, beats], i) => {
-        const t = at + b * beat; sound(voice, NOTES[n].midi, t, beats * beat * .96, 1);
+      if (!grade()) { let q = 0; for (const [, n, beats] of LINES[l]) { sound("piano", NOTES[n].midi, at + q * beat, beats * beat, .3); q += beats; } }
+      PARTS[grade()][l].forEach(([, n, beats], i) => {
+        const t = at + b * beat; if (n === null) { b += beats; return; }
+        sound(voice, NOTES[n].midi, t, beats * beat * .96, 1);
         playing.events.push({ at: t, n, i, line: l }); b += beats;
       });
       const chords = Object.entries(CHORDS[l]).map(([b, name]) => [Number(b), name]);
-      for (let b = 1; b < 8; b += 2) { const name = chords.filter(c => c[0] <= b).pop()[1]; if (tab !== "drums") sound("piano", BASS[name], at + b * beat, beat, .5); playing.events.push({ at: at + b * beat, bass: name }); }
+      for (let b = 1; b < 8; b += 2) { const name = chords.filter(c => c[0] <= b).pop()[1]; if (tab !== "drums") sound("piano", BASS[name], at + b * beat, beat, grade() ? .5 : .3); playing.events.push({ at: at + b * beat, bass: name }); }
       for (let h = 0; h < 16; h++) {
         const i = (h + 6) % 8, t = at + h * beat / 2; playing.events.push({ at: t, step: i });
         if (tab === "drums") BEATS[level][1].forEach((steps, k) => steps.includes(i) && hit(k, t));
@@ -375,12 +403,14 @@ function go(to) { const on = playing; stop(); line = (to + LINES.length) % LINES
 
 // ---------------------------------------------------------------- Hands
 $("#tabs").innerHTML = Object.entries(TABS).map(([id, t]) => `<button data-tab="${id}">${t.name}</button>`).join("");
+$("#levels").innerHTML = LEVELS.map((name, i) => `<button data-simple="${i}">${name}</button>`).join("");
 $("#lines").innerHTML = LINES.map((_, i) => `${i === 0 ? "<i>Verse</i>" : i === 4 ? "<i>Chorus</i>" : ""}<button data-line="${i}" aria-label="Line ${i + 1}">${i + 1}</button>`).join("");
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-tab], [data-line], [data-level], [data-n]");
+  const b = e.target.closest("[data-tab], [data-line], [data-level], [data-simple], [data-n]");
   if (!b) return;
   if (b.dataset.tab) { const on = playing; stop(); show(b.dataset.tab); if (on) play(); }
   else if (b.dataset.line) go(Number(b.dataset.line));
+  else if (b.dataset.simple) { const on = playing; stop(); simple = Number(b.dataset.simple); localStorage.setItem("auld-level", simple); paint(); if (on) play(); }
   else if (b.dataset.level) { level = Number(b.dataset.level); paint(); }
   else if (!playing) {
     wake(); const n = Number(b.dataset.n); light(n, b.dataset.i); sound(TABS[tab].voice, NOTES[n].midi, ctx.currentTime + .01, .7);

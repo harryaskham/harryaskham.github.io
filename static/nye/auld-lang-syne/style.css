@@ -45,6 +45,8 @@ svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
 .n .spot { transition: transform .12s; transform-box: fill-box; transform-origin: center }
 .n.on .spot { transform: scale(1.22); filter: drop-shadow(0 0 14px #fff8) brightness(1.25) }
 .n.on .glow { opacity: 1 }
+.n.away { visibility: hidden }
+.n.away:has(> rect) { visibility: visible; opacity: .5; pointer-events: none }
 .glow { opacity: 0; transition: opacity .12s }
 
 .pleats, .end { transition: transform .35s ease-out }
@@ -53,7 +55,7 @@ svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
 .box.pull .pleats { transform: scaleX(1.25) } .box.pull .end { transform: translateX(-35px) }
 
 /* Everybody at once */
-.chart { width: 100%; min-height: 0; height: 100%; display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(7, minmax(0, 1.05fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(.9 * var(--u)) calc(1.2 * var(--u)); align-items: stretch }
+.chart { width: 100%; min-height: 0; height: 100%; display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(var(--n), minmax(0, 1.05fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(.9 * var(--u)) calc(1.2 * var(--u)); align-items: stretch }
 .chart > span { display: flex; align-items: center; font: 400 calc(3.7 * var(--u))/1.05 "Fell", serif; white-space: nowrap; padding-right: calc(2 * var(--u)) }
 .cell { position: relative; display: grid; place-items: center; border-radius: calc(1.4 * var(--u)); background: var(--c); color: var(--t, #fff); font-weight: 800; font-size: calc(4.1 * var(--u)); line-height: 1; transition: transform .12s, filter .12s; padding: 0 }
 .cell small { font-size: .55em; font-weight: 800; opacity: .92 }
@@ -74,6 +76,11 @@ svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
 #lines i + button ~ i { padding-left: calc(2.4 * var(--u)) }
 #lines button { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: 50%; font-weight: 800; font-size: calc(2.8 * var(--u)); border: calc(.25 * var(--u)) solid #2a1c1244 }
 #lines [aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+#levels { display: flex; border: calc(.25 * var(--u)) solid #2a1c1255; border-radius: calc(3 * var(--u)); overflow: hidden }
+#levels[hidden] { display: none }
+#levels button { height: calc(5.6 * var(--u)); padding: 0 calc(2.2 * var(--u)); font-weight: 800; font-size: calc(2.5 * var(--u)); white-space: nowrap }
+#levels [aria-current] { background: var(--ink); color: var(--paper) }
+.note.rest { opacity: .5 }
 .play { display: flex; align-items: center; gap: calc(1.2 * var(--u)) }
 .play button { height: calc(6 * var(--u)); padding: 0 calc(2.2 * var(--u)); border-radius: calc(3 * var(--u)); border: calc(.25 * var(--u)) solid #2a1c1255; font-weight: 800; font-size: calc(2.5 * var(--u)); white-space: nowrap }
 #go { background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: calc(15 * var(--u)); display: flex; align-items: center; justify-content: center; gap: .5em; font-size: calc(2.8 * var(--u)) }
@@ -122,7 +129,7 @@ svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
   .pic { display: block; align-self: center }
   .pic > svg { height: auto }
   .tips { flex-direction: column; gap: 6px; font-size: 18px; align-items: center }
-  .chart { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: auto; gap: 5px; height: auto }
+  .chart { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: auto; gap: 5px; height: auto }
   .chart > span { grid-column: 1 / -1; font-size: 21px; padding: 6px 0 0 }
   .cell { height: 44px; font-size: 21px; border-radius: 9px }
   .cell svg { max-height: 40px; width: 100% }
@@ -131,13 +138,15 @@ svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
   #lines { gap: 4px; width: 100%; justify-content: space-between }
   #lines i { font-size: 16px; padding: 0 !important }
   #lines button { width: 32px; height: 32px; font-size: 16px; border-width: 1.5px }
+  #levels { width: 100%; border-width: 1.5px; border-radius: 20px }
+  #levels button { flex: 1; height: 36px; padding: 0; font-size: 16px }
   .play { width: 100%; gap: 6px }
   .play button { height: 42px; font-size: 16px; padding: 0 12px; border-width: 1.5px }
   #go { flex: 1; font-size: 18px }
-  #notes { height: 150px; margin-top: 8px }
-  .note .pill { height: 30px; top: calc((6 - var(--h)) * 11px + 16px); font-size: 16px; border-radius: 15px; right: 2px; padding-left: 7px }
+  #notes { height: 128px; margin-top: 4px }
+  .note .pill { height: 30px; top: calc((6 - var(--h)) * 9px + 14px); font-size: 16px; border-radius: 15px; right: 2px; padding-left: 7px }
   .note .word { font-size: min(15.5px, 3.95vw); left: 0 }
-  .note .chord { font-size: 15px; left: 6px; top: calc((6 - var(--h)) * 11px - 1px) }
+  .note .chord { font-size: 15px; left: 6px; top: calc((6 - var(--h)) * 9px - 3px) }
   .words { grid-template-columns: auto; gap: 18px; justify-content: start; padding: 0 8px }
   .words p { font-size: 21px; line-height: 1.36 }
   .words em { font-size: 19px }
