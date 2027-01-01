@@ -1,0 +1,32 @@
+# Apps that fetch a page once, when somebody shares its link, to draw the preview.
+# They follow only this group. Search engines follow the next one.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Slack-ImgProxy
+User-agent: Discordbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: Bluesky
+Disallow: /all/
+Disallow: /preview/
+
+# Crawlers must be able to fetch unlisted articles to see their noindex tag.
+User-agent: *
+Allow: /$
+Allow: /posts$
+Allow: /posts/
+Disallow: /posts/*.wav$
+Disallow: /posts/*.mp3$
+Disallow: /posts/*.mp4$
+Disallow: /posts/*.jpg$
+Disallow: /posts/*.png$
+Disallow: /posts/*.webp$
+Allow: /cv.pdf$
+Allow: /assets/
+Allow: /favicon.svg$
+Allow: /googleda165d6853d24112.html$
+Disallow: /

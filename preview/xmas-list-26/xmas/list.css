@@ -1,0 +1,107 @@
+@font-face {
+  font-family: 'Berkshire Swash';
+  src: url('berkshire.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --pine: #113f35;
+  --ink: #343e37;
+  --cranberry: #a7272c;
+  --ivory: #fbf5e8;
+  --card: #fffefb;
+  --line: #d9d0bb;
+  --hover: #216752;
+  --face: 'Berkshire Swash', Georgia, serif;
+  color: var(--pine);
+  background: var(--ivory);
+  font: 100%/1.4 'Trebuchet MS', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body::before {
+  content: ''; display: block; height: 7px;
+  background: repeating-linear-gradient(-45deg,var(--cranberry) 0 9px, transparent 9px 17px, var(--pine) 17px 26px, transparent 26px 34px);
+}
+header, main, footer { width: min(94%, 1110px); margin: auto }
+header, .post, #share, .title, .tag, .shops a, form button { display: flex; align-items: center }
+header { position: relative; padding: 15px 0 8px; justify-content: space-between }
+.post { gap: 10px; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; font-weight: 700 }
+button, a { color: inherit; font: inherit; touch-action: manipulation; cursor: pointer }
+button { border: 0; background: none }
+:focus-visible { outline: 3px solid var(--cranberry); outline-offset: 3px }
+.symbols { width: 0; height: 0; position: absolute }
+.icon { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none }
+#share { gap: 9px; min-height: 44px; border: 1px solid #b9c1ad; padding: 8px 16px; border-radius: 40px; font-size: .94rem; font-weight: 600 }
+#share[hidden] { display: none }
+#status:not(:empty) { position: absolute; right: 0; top: 100%; padding: 6px 12px; background: var(--pine); color: var(--card); border-radius: 8px; z-index: 1 }
+.title { justify-content: center; gap: min(1.5vw, 22px); margin: 4px auto 0 }
+.title svg { width: min(10vw, 118px); height: min(8vw, 90px); flex: none }
+.title svg:last-child { transform: scaleX(-1) }
+h1 { font: 400 clamp(40px, 6.45vw, 82px)/1.1 var(--face); text-align: center; letter-spacing: -.015em }
+h1 span { color: var(--cranberry) }
+.thanks { font: italic clamp(1.05rem, 1.7vw, 1.3rem)/1.4 Georgia, serif; text-align: center; margin: 12px auto 29px }
+section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px }
+article {
+  background: var(--card); border: 1px solid var(--line); border-radius: 17px;
+  box-shadow: 0 3px 0 #3a33140c; display: flex; flex-direction: column;
+  padding: 20px; gap: 22px; min-width: 0;
+}
+.photos { position: relative; height: clamp(160px, 18vw, 222px) }
+.photo { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; cursor: zoom-in; border-radius: 8px }
+.photo img { width: 95%; height: 92%; object-fit: contain; mix-blend-mode: multiply }
+.photo .icon { position: absolute; bottom: -3px; right: 0; width: 29px; height: 29px; background: var(--card); color: var(--pine); padding: 6px; border-radius: 50%; border: 1px solid var(--line) }
+.details { display: flex; flex-direction: column; min-width: 0; flex: 1 }
+.tag { font-weight: bold; font-variant-numeric: tabular-nums; color: var(--cranberry); font-size: 1.14rem; gap: 10px }
+.tag::after { content: ''; flex: 1; border-top: 1px dashed var(--line) }
+h2 { margin: 10px 0 6px; font: 400 clamp(1.45rem, 2.3vw, 1.88rem)/1.09 var(--face) }
+.details p { margin: 0 0 18px; color: var(--ink); text-wrap: pretty; line-height: 1.36 }
+.shops { display: grid; gap: 7px; margin-top: auto }
+.shops a { text-decoration: none; border-radius: 9px; font-size: .96rem; font-weight: 600; background: var(--pine); color: white; padding: 10px 14px; min-height: 45px; gap: 8px }
+.shops a::after { content: '↗'; margin-left: auto; font: 1.25rem/1 system-ui, sans-serif }
+footer { padding: 25px 0 max(30px, env(safe-area-inset-bottom)); color: #615d51; font-size: .9rem; text-align: center; text-wrap: balance }
+dialog { width: min(92%, 530px); padding: 18px; background: white; color: var(--pine); border: none; border-radius: 18px }
+dialog::backdrop { background: #0a261fcc }
+body:has(dialog[open]) { overflow: hidden }
+form { display: flex; justify-content: flex-end }
+form button { border-radius: 50%; justify-content: center; height: 44px; width: 44px; background: var(--ivory) }
+#large { width: 100%; height: min(48dvh, 445px); object-fit: contain }
+dialog h2 { font: bold 1.15rem/1.24 'Trebuchet MS', system-ui, sans-serif; margin: 16px 0 }
+@media (hover:hover) {
+  #share:hover, .photo:hover .icon, form button:hover { background: var(--pine); color: white }
+  .shops a:hover { background: var(--hover) }
+}
+@media (max-width: 1010px) {
+  article { padding: 16px; gap: 15px }
+  .shops a { padding-inline: 10px; font-size: .9rem; gap: 5px }
+  section { gap: 12px }
+}
+@media (max-width: 840px), (max-width: 1080px) and (min-width: 841px) and (orientation: portrait) {
+  header, main, footer { width: min(calc(100% - 28px), 580px) }
+  section { grid-template-columns: minmax(0, 1fr) }
+  .title { margin-top: 12px }
+  h1 { font-size: clamp(36px, 6.25vw, 44px); text-wrap: balance }
+  .title svg { width: 9vw; height: 9vw }
+  .thanks { margin: 12px 0 20px; font-size: 1rem }
+  article { display: grid; grid-template-columns: 36% minmax(0,1fr); padding: 15px 15px 15px 10px; gap: 13px }
+  .photos { min-height: 145px; height: auto }
+  .details p { font-size: .95rem; margin-bottom: 13px }
+  .tag { font-size: .94rem; gap: .5rem }
+  .post { font-size: .71rem; gap: 7px; letter-spacing: .1em }
+  header { padding-top: 9px }
+  #share { padding-inline: 12px; gap: 7px; font-size: .87rem }
+  h2 { font-size: clamp(1.32rem, 5.65vw, 1.7rem); margin-top: 8px }
+}
+@media (max-width: 540px) {
+  .title { margin-top: 5px }
+  h1 { font-size: clamp(34px, 10.6vw, 49px); max-width: 7.9em; text-wrap: balance; line-height: 1.06 }
+  .title svg { width: 12vw; height: 15vw }
+  .thanks { font-size: clamp(.87rem, 3.94vw, 1.07rem); text-wrap: balance }
+  .shops a { font-size: clamp(.81rem, 3.6vw, .94rem) }
+}
+@media (max-width: 370px) {
+  article { grid-template-columns: 31% minmax(0,1fr); gap: 9px; padding-right: 10px }
+  .shops a { padding-inline: 7px }
+  .shops a::after { font-size: 1rem }
+  .details p { font-size: .88rem }
+}

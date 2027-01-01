@@ -1,0 +1,11 @@
+# Crawlers must be able to fetch unlisted articles to see their noindex tag.
+User-agent: *
+Allow: /$
+Allow: /posts$
+Allow: /posts/
+Disallow: /posts/*.wav$
+Allow: /cv.pdf$
+Allow: /assets/
+Allow: /favicon.svg$
+Allow: /googleda165d6853d24112.html$
+Disallow: /

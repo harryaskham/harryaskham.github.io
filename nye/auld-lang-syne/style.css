@@ -1,0 +1,162 @@
+@font-face { font-family: "Fell"; src: url(fonts/fell.woff2) format("woff2"); font-display: block }
+@font-face { font-family: "Fell"; font-style: italic; src: url(fonts/fell-italic.woff2) format("woff2"); font-display: block }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(fonts/text.woff2) format("woff2"); font-display: block }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(fonts/label.woff2) format("woff2"); font-display: block }
+
+:root {
+  --cloth: #14231f; --cloth-2: #1e362f; --cloth-3: #2c4a40;
+  --paper: #f6ead0; --paper-2: #e9d8b4; --ink: #2a1c12;
+  --cream: #f3e7cd; --brass: #e7c67c; --brass-2: #a97f37;
+  --one: #d63f2e; --two: #ee9322; --three: #3c9a48; --four: #1d87a8; --five: #8450bd;
+  --u: min(1vh, .62vw);           /* everything on the TV is measured in this */
+}
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100% }
+body {
+  display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden;
+  background:
+    radial-gradient(70vw 60vh at 50% 42%, #2b4a3f 0, transparent 75%),
+    repeating-linear-gradient(45deg, #ffffff05 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, #00000012 0 1px, transparent 1px 4px),
+    var(--cloth);
+  color: var(--cream); font: 500 calc(2.5 * var(--u))/1.25 "Alegreya Sans", sans-serif;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px }
+
+/* Title and instruments */
+header { display: flex; align-items: center; gap: calc(4 * var(--u)); padding: calc(2 * var(--u)) calc(4 * var(--u)) 0 }
+h1 { font: italic 400 calc(6.4 * var(--u))/1 "Fell", serif; color: var(--brass); white-space: nowrap; padding-bottom: .08em }
+#tabs { flex: 1; display: flex; justify-content: flex-end; gap: calc(.4 * var(--u)) }
+#tabs button { padding: calc(1 * var(--u)) calc(1.5 * var(--u)); font-weight: 800; font-size: calc(2.5 * var(--u)); border-bottom: calc(.45 * var(--u)) solid transparent; opacity: .72; white-space: nowrap }
+#tabs button:hover { opacity: 1 }
+#tabs [aria-current] { opacity: 1; color: var(--brass); border-color: var(--brass) }
+
+/* The instrument */
+#stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: calc(1.6 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)) calc(2.4 * var(--u)) }
+.pic { min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center }
+.pic > svg { width: 100%; height: 100%; min-height: 0; overflow: visible }
+svg text { font-family: "Alegreya Sans", sans-serif; font-weight: 800 }
+.tips { display: flex; justify-content: center; gap: calc(6 * var(--u)); list-style: none; padding: 0; font-size: calc(3.1 * var(--u)); text-align: center }
+.tips li { max-width: 34ch; text-wrap: balance }
+.tips b { font-weight: 800; color: var(--brass) }
+
+.n { cursor: pointer }
+.n .spot { transition: transform .12s; transform-box: fill-box; transform-origin: center }
+.n.on .spot { transform: scale(1.22); filter: drop-shadow(0 0 14px #fff8) brightness(1.25) }
+.n.on .glow { opacity: 1 }
+.n.away { visibility: hidden }
+.n.away:has(> rect) { visibility: visible; opacity: .5; pointer-events: none }
+.glow { opacity: 0; transition: opacity .12s }
+
+.pleats, .end { transition: transform .35s ease-out }
+.pleats { transform-origin: 270px 0 }
+.box.push .pleats { transform: scaleX(.55) } .box.push .end { transform: translateX(63px) }
+.box.pull .pleats { transform: scaleX(1.25) } .box.pull .end { transform: translateX(-35px) }
+
+/* Everybody at once */
+.chart { width: 100%; min-height: 0; height: 100%; display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(var(--n), minmax(0, 1.05fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(.9 * var(--u)) calc(1.2 * var(--u)); align-items: stretch }
+.chart > span { display: flex; align-items: center; font: 400 calc(3.7 * var(--u))/1.05 "Fell", serif; white-space: nowrap; padding-right: calc(2 * var(--u)) }
+.cell { position: relative; display: grid; place-items: center; border-radius: calc(1.4 * var(--u)); background: var(--c); color: var(--t, #fff); font-weight: 800; font-size: calc(4.1 * var(--u)); line-height: 1; transition: transform .12s, filter .12s; padding: 0 }
+.cell small { font-size: .55em; font-weight: 800; opacity: .92 }
+.cell svg { height: 100%; width: 92%; max-height: calc(10 * var(--u)) }
+.cell.on { transform: scale(1.07); filter: brightness(1.2); z-index: 1; box-shadow: 0 0 calc(3 * var(--u)) #ffffff66 }
+.cell.hi { box-shadow: inset 0 0 0 calc(.5 * var(--u)) var(--brass) }
+.way { display: flex; align-items: center; gap: .22em }
+
+/* High notes carry a dot, as on a kalimba */
+.dot { position: relative; display: inline-block }
+.dot::before { content: ""; position: absolute; left: 50%; top: -.13em; width: .2em; height: .2em; margin-left: -.1em; border-radius: 50%; background: currentColor }
+
+/* The tune */
+#score { position: relative; background: linear-gradient(#fbf2dd, var(--paper) 30%, var(--paper-2)); color: var(--ink); box-shadow: 0 calc(-1 * var(--u)) calc(3 * var(--u)) #0007; padding: calc(1.5 * var(--u)) calc(4 * var(--u)) max(calc(1.8 * var(--u)), env(safe-area-inset-bottom)) }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--u)) }
+#lines { display: flex; align-items: center; gap: calc(.7 * var(--u)) }
+#lines i { font: italic 400 calc(3 * var(--u))/1 "Fell", serif; padding: 0 calc(.8 * var(--u)) 0 0 }
+#lines i + button ~ i { padding-left: calc(2.4 * var(--u)) }
+#lines button { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: 50%; font-weight: 800; font-size: calc(2.8 * var(--u)); border: calc(.25 * var(--u)) solid #2a1c1244 }
+#lines [aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+#levels { display: flex; border: calc(.25 * var(--u)) solid #2a1c1255; border-radius: calc(3 * var(--u)); overflow: hidden }
+#levels[hidden] { display: none }
+#levels button { height: calc(5.6 * var(--u)); padding: 0 calc(2.2 * var(--u)); font-weight: 800; font-size: calc(2.5 * var(--u)); white-space: nowrap }
+#levels [aria-current] { background: var(--ink); color: var(--paper) }
+.note.rest { opacity: .5 }
+.play { display: flex; align-items: center; gap: calc(1.2 * var(--u)) }
+.play button { height: calc(6 * var(--u)); padding: 0 calc(2.2 * var(--u)); border-radius: calc(3 * var(--u)); border: calc(.25 * var(--u)) solid #2a1c1255; font-weight: 800; font-size: calc(2.5 * var(--u)); white-space: nowrap }
+#go { background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: calc(15 * var(--u)); display: flex; align-items: center; justify-content: center; gap: .5em; font-size: calc(2.8 * var(--u)) }
+#go svg { height: .85em }
+#notes { position: relative; display: grid; margin-top: calc(1 * var(--u)); height: calc(25 * var(--u)) }
+.note { position: relative; padding: 0; min-width: 0 }
+.note .pill { position: absolute; left: 0; right: calc(.6 * var(--u)); height: calc(5.2 * var(--u)); top: calc((6 - var(--h)) * 1.75 * var(--u) + 3.4 * var(--u)); border-radius: calc(2.6 * var(--u)); background: var(--c); color: var(--t, #fff); font-weight: 800; font-size: calc(3.3 * var(--u)); line-height: 1; display: flex; align-items: center; padding-left: calc(1.5 * var(--u)); transition: transform .1s, box-shadow .1s; box-shadow: 0 calc(.4 * var(--u)) 0 #2a1c1230 }
+.note.short .pill { padding: 0; justify-content: center }
+.note.hi .pill { box-shadow: inset 0 0 0 calc(.4 * var(--u)) var(--brass), 0 calc(.4 * var(--u)) 0 #2a1c1230 }
+.note .word { position: absolute; left: calc(.8 * var(--u)); bottom: 0; font: 400 calc(4.6 * var(--u))/1.1 "Fell", serif; white-space: nowrap }
+.note .chord { position: absolute; left: calc(1.4 * var(--u)); top: calc((6 - var(--h)) * 1.75 * var(--u)); font-weight: 800; font-size: calc(3.2 * var(--u)); color: #8a5a1c; line-height: 1 }
+.note.on .pill { transform: scale(1.06, 1.16); box-shadow: 0 0 0 calc(.6 * var(--u)) var(--ink) }
+.note.on .word { text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .12em }
+
+/* Words */
+.words { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; align-content: center; gap: calc(4.6 * var(--u)); height: 100% }
+.words p { font: 400 calc(3.65 * var(--u))/1.5 "Fell", serif; white-space: pre }
+.words em { display: block; color: var(--brass); font-size: calc(3.4 * var(--u)); margin-bottom: .4em }
+
+/* Drums */
+.kit { display: grid; grid-template-columns: 1fr 1.15fr; gap: calc(5 * var(--u)); width: 100%; height: 100%; align-items: center }
+.kit > svg { width: 100%; height: 100%; min-height: 0 }
+.grid { display: grid; grid-template-columns: auto repeat(8, 1fr); gap: calc(1 * var(--u)); align-items: center }
+.grid b { font-size: calc(3.4 * var(--u)); text-align: center }
+.grid b.off { opacity: .45 }
+.grid span { font: 400 calc(3.8 * var(--u))/1.1 "Fell", serif; padding-right: calc(2 * var(--u)) }
+.grid i { aspect-ratio: 1; max-height: calc(9 * var(--u)); width: 100%; border-radius: calc(1.4 * var(--u)); background: #ffffff12; transition: filter .08s, transform .08s }
+.grid i.hit { background: var(--k) }
+.grid i.now { box-shadow: 0 0 0 calc(.35 * var(--u)) var(--cream) }
+.grid i.hit.now { filter: brightness(1.35); transform: scale(1.08) }
+.steps { grid-column: 1 / -1; display: flex; gap: calc(1.4 * var(--u)); justify-content: center; margin-top: calc(1.4 * var(--u)) }
+.steps button { padding: calc(.9 * var(--u)) calc(2.4 * var(--u)); border: calc(.25 * var(--u)) solid var(--cloth-3); border-radius: calc(3 * var(--u)); font-weight: 800; font-size: calc(2.6 * var(--u)) }
+.steps [aria-current] { background: var(--brass); color: var(--ink); border-color: var(--brass) }
+.part .lit { opacity: 0; transition: opacity .1s }
+.part.on .lit { opacity: .75 }
+
+/* A phone beside an instrument */
+@media (max-width: 760px) {
+  :root { --u: 1.55vw }
+  body { overflow: auto; height: auto; min-height: 100%; grid-template: auto 1fr auto / minmax(0, 1fr); font-size: 17px }
+  header { display: block; padding: 14px 0 0 }
+  h1 { font-size: 38px; padding: 0 16px 6px }
+  #tabs { justify-content: flex-start; overflow-x: auto; padding: 0 10px; scrollbar-width: none }
+  #tabs button { font-size: 18px; padding: 9px 10px; border-bottom-width: 3px }
+  #stage { padding: 14px 12px 18px; gap: 14px }
+  .pic { display: block; align-self: center }
+  .pic > svg { height: auto }
+  .tips { flex-direction: column; gap: 6px; font-size: 18px; align-items: center }
+  .chart { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: auto; gap: 5px; height: auto }
+  .chart > span { grid-column: 1 / -1; font-size: 21px; padding: 6px 0 0 }
+  .cell { height: 44px; font-size: 21px; border-radius: 9px }
+  .cell svg { max-height: 40px; width: 100% }
+  #score { position: sticky; bottom: 0; padding: 10px 10px max(12px, env(safe-area-inset-bottom)) }
+  .bar { flex-wrap: wrap; gap: 8px }
+  #lines { gap: 4px; width: 100%; justify-content: space-between }
+  #lines i { font-size: 16px; padding: 0 !important }
+  #lines button { width: 32px; height: 32px; font-size: 16px; border-width: 1.5px }
+  #levels { width: 100%; border-width: 1.5px; border-radius: 20px }
+  #levels button { flex: 1; height: 36px; padding: 0; font-size: 16px }
+  .play { width: 100%; gap: 6px }
+  .play button { height: 42px; font-size: 16px; padding: 0 12px; border-width: 1.5px }
+  #go { flex: 1; font-size: 18px }
+  #notes { height: 128px; margin-top: 4px }
+  .note .pill { height: 30px; top: calc((6 - var(--h)) * 9px + 14px); font-size: 16px; border-radius: 15px; right: 2px; padding-left: 7px }
+  .note .word { font-size: min(15.5px, 3.95vw); left: 0 }
+  .note .chord { font-size: 15px; left: 6px; top: calc((6 - var(--h)) * 9px - 3px) }
+  .words { grid-template-columns: auto; gap: 18px; justify-content: start; padding: 0 8px }
+  .words p { font-size: 21px; line-height: 1.36 }
+  .words em { font-size: 19px }
+  .kit { grid-template-columns: 1fr; gap: 14px }
+  .kit > svg { height: 170px }
+  .grid { gap: 5px }
+  .grid span, .grid b { font-size: 19px }
+  .grid span { padding-right: 8px }
+  .grid i { max-height: none; border-radius: 8px }
+  .steps { gap: 6px; margin-top: 8px }
+  .steps button { font-size: 16px; padding: 8px 12px; border-width: 1.5px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

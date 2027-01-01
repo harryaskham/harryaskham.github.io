@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14231f">
+<title>Auld Lang Syne · how to play it</title>
+<meta name="description" content="Seven notes, seven colours, eight instruments.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Auld Lang Syne</h1>
+  <nav id="tabs" aria-label="Instruments"></nav>
+</header>
+<main id="stage" aria-live="off"></main>
+<section id="score" aria-label="The tune">
+  <div class="bar">
+    <div id="lines" role="group" aria-label="Lines"></div>
+    <div id="levels" role="group" aria-label="How hard"></div>
+    <div class="play">
+      <button id="speed" aria-label="Speed"></button>
+      <button id="loop" aria-pressed="true"></button>
+      <button id="go" aria-label="Play"></button>
+    </div>
+  </div>
+  <div id="notes"></div>
+</section>
+<noscript>This page draws its diagrams with JavaScript.</noscript>
+<script src="tune.js"></script>
+</body>
+</html>
